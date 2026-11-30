@@ -1,0 +1,12 @@
+# Whitelist: only what Overleaf needs to build the manuscript
+*
+!.gitignore
+!README.md
+!main_alt_SEM.tex
+!main_alt_storyline.tex
+!references.bib
+!highlights.txt
+!Supplement_path_model.pdf
+!figures/
+!figures/*
+figures/.DS_Store

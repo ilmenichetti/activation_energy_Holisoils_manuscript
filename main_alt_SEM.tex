@@ -1,0 +1,1128 @@
+\documentclass[preprint,review,authoryear,12pt]{elsarticle}
+
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+  BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,amssymb}
+\usepackage[mathlines]{lineno}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array,calc,multirow}
+\usepackage{tabularx,adjustbox}
+\usepackage[normalem]{ulem}
+\usepackage{caption}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+\providecommand{\ul}[1]{\uline{#1}}
+\providecommand{\tightlist}{}
+
+\journal{Soil Biology and Biochemistry}
+\makeatletter
+\renewenvironment{abstract}{\global\setbox\absbox=\vbox\bgroup
+  \hsize=\textwidth\def\baselinestretch{1}\linenumbers
+  \noindent\unskip\textbf{\@elsarticleabstitle}%
+  \par\medskip\noindent\unskip\ignorespaces}
+  {\par\egroup}
+\makeatother
+\newpageafter{author}
+
+\usepackage{xcolor}
+\begin{document}
+\linenumbers
+\begin{frontmatter}
+
+\title{Variable, but not yet predictable: the apparent temperature sensitivity of soil respiration under canopy disturbance and harvest residue removal}
+
+\author[1]{Lorenzo Menichetti\corref{cor1}\fnref{fneq}}
+\ead{lorenzo.menichetti@luke.fi}
+\author[2]{Leticia Pérez-Izquierdo\fnref{fneq}}
+\author[6]{Tijana Martinovic}
+\author[3]{Stefano Manzoni}
+\author[4]{Elisa Bruni}
+\author[5]{Ion Catalin Petritan}
+\author[7]{Charlotte Biryol}
+\author[7]{Solène Brasseur}
+\author[1]{Raisa Mäkipää}
+\author[1]{Aleksi Lehtonen}
+\author[7]{Mathieu Santonja}
+\author[6]{Petr Baldrian}
+\author[8,9]{Jorge Curiel Yuste}
+
+\address[1]{Natural Resources Institute Finland (Luke), Latokartanonkaari 9, FI-00790 Helsinki, Finland}
+\address[2]{Department of Environment and Agronomy, Instituto Nacional de Investigación y Tecnología Agraria y Alimentaria (INIA-CSIC), Carretera de La Coruña km 7.5, 28040 Madrid, Spain}
+\address[3]{Department of Physical Geography and Bolin Centre for Climate Research, Stockholm University, Stockholm, Sweden}
+\address[4]{Laboratoire de Géologie, Ecole Normale Supérieure, CNRS UMR 8538, Institut Pierre-Simon Laplace, PSL Research University, Paris, France}
+\address[5]{Department of Forest Engineering, Forest Management Planning and Terrestrial Measurements, Faculty of Silviculture and Forest Engineering, Transilvania University of Bra\c{s}ov, Bra\c{s}ov, Romania}
+\address[6]{Laboratory of Environmental Microbiology, Institute of Microbiology of the Czech Academy of Sciences, Prague, Czech Republic}
+\address[7]{Aix Marseille Univ, Avignon Univ, CNRS, IRD, IMBE, Marseille, France}
+\address[8]{Forest Dynamic and Management Department, iCIFOR-INIA, CSIC, Carretera de la Coruña km 7.5, 28040 Madrid, Spain}
+\address[9]{BC3-Basque Centre for Climate Change, Scientific Campus of the University of the Basque Country, Leioa, Spain}
+
+\cortext[cor1]{Corresponding author}
+\fntext[fneq]{These authors contributed equally to the work}
+
+\begin{abstract}
+The temperature sensitivity of soil respiration, key to soil carbon--climate feedbacks, is usually assumed constant, yet whether it varies with substrate availability, microclimate, the composition of the decomposer community or forest management remains debated. We monitored total soil respiration for 20 to 37 months in three European oak forests, under experimental canopy disturbance combined with retained or removed harvest residue (slash). We estimated the apparent temperature sensitivity of each plot (E$_0$, which sets how steeply respiration rises with temperature) with a Bayesian process-based model. We asked whether disturbance and slash management change E$_0$, and whether E$_0$ can be predicted by stand, soil, enzymatic or microbial properties in a forest not used for calibration. E$_0$ varied among plots from 139 to 267 K, but the forest means differed little (186 to 199 K). Management changed E$_0$, but differently in each forest: in Spain, and less certainly in France, E$_0$ was higher where slash had been removed than where it had been retained, by 32 K (17\%) and 20 K (11\%), whereas in Romania it was 43 K (26\%) higher in clear-cut than in thinned plots.
+In Spain and France, plots without slash also had less fungal biomass than plots with slash. Among plots of the same treatment in the same forest, however, fungal biomass and E$_0$ were not correlated, so whether the fungal change, the reduced substrate supply, or both underlie the difference in E$_0$ remains unclear. No stand, soil, enzymatic or microbial property predicted E$_0$ in a forest left out of calibration, and three forests are too few to relate their differences to microbial properties.
+The apparent temperature sensitivity was therefore variable, but not yet predictable, and it behaved as an ecological property of the local system rather than a constant parameter.
+\end{abstract}
+
+
+
+\begin{keyword}
+soil respiration \sep apparent temperature sensitivity \sep forest management \sep
+clear-cutting \sep slash \sep soil microbial community \sep fungi:bacteria ratio
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{introduction}
+
+
+Soil respiration combines heterotrophic respiration, produced by soil organisms decomposing organic matter (SOM), and autotrophic respiration, produced by living plant roots, each typically contributing 40--60\% \citep{bondlamberty2004}. Both respiration components are highly sensitive to temperature and moisture \citep{nissan2023}, and being able to predict such sensitivity is crucial to know how soil respiration responds to any climatic or land management change that alters them.
+Within the range of temperatures most soils experience, respiration rises with temperature approximately following Arrhenius-type kinetics \citep[e.g.][]{lloyd1994} and the steepness of this relation defines the temperature sensitivity of soil respiration. Most soil carbon (C) cycling models apply one constant temperature sensitivity; few microbial-explicit or enzyme-kinetic models let the sensitivity itself change, depending on substrate supply and microbial activity, but these models are less widely used than those assuming constant sensitivity \citep[for an overview of model structures, see][]{sierra2015}. However, decomposition is increasingly recognised as a process defined by emergent ecosystem properties \citep{schmidt2011}, and as such its temperature sensitivity is not necessarily constant.
+
+Two main hypotheses explain the mechanisms behind such variation: one places the control in the substrate and the other in the microbial community. 
+In the C quality--temperature hypothesis, the temperature sensitivity of decomposition rises with the chemical recalcitrance of the organic matter \citep{bosatta1999,davidson2006}, and the apparent sensitivity is set by how much of that organic matter is accessible and supplied \citep{gillabel2010,conant2011,moinet2018,lugato2021}. 
+On the community side, temperature sensitivity is influenced by the composition and diversity of the decomposer community \citep{curiel2011,wang2021}. The thermal adaptation hypothesis adds that the community adjusts to temperature, through physiology (enzyme thermal properties, membrane composition, carbon-use efficiency) or shifts in which taxa dominate \citep{bradford2013,karhu2014,cruzparedes2023}. 
+The two hypotheses are not independent nor mutually exclusive. A community shapes its substrate and is shaped by it, so an effect of the community on temperature sensitivity may be direct (a property of the organisms themselves or of the microbial community), or indirect (through the effect the microbial community has on the substrate). As a result, substrate and community controls are difficult to distinguish in field conditions. Both hypothesized controls also act on both components of the respiration flux: substrate supply governs root activity as much as decomposition, and the decomposer community includes the mycorrhizal fungi that respire root-derived C \citep{hogberg2001}. 
+The interconnections of these mechanisms raise the question: what are the influences of the substrate and the decomposer community on temperature sensitivity of total soil respiration in the field?
+
+On the substrate side, decomposition is influenced by fresh C (from undecomposed residues or more directly via root exudates), which is more labile than soil organic matter. Stand structure (tree size, density and basal area) determines both the quantity and quality of C inputs through litterfall, root turnover and rhizodeposition \citep{li2022,litton2007}, and is therefore likely to influence not only the magnitude of soil respiration but also its temperature sensitivity, by altering the recalcitrance of the substrates supporting decomposition \citep{bosatta1999} and by regulating root and rhizosphere activity \citep{boone1998}.
+
+On the decomposer community side, the evidence is less clear. Microbial communities drive heterotrophic respiration, but their influence on soil respiration and its temperature sensitivity in the field is unclear \citep{wang2021,bruni2025}, and few studies have linked microbial diversity with soil metabolic responses to temperature \citep{saezsandino2023}. Their findings range from no effect of diversity on the temperature sensitivity of SOM decomposition \citep{klimek2016,moinet2021} to a negative effect \citep{xu2021}, or an influence of the fungal community specifically \citep{curiel2011}. Among plots of a single forest, the Q\textsubscript{10} of microbial respiration rose with fungal abundance \citep{zhang2022}. Microbial biomass, but not community composition, controlled heterotrophic respiration in \citet{bruni2025}, whereas taxonomic diversity influences other soil functions \citep{liu2018,zhou2022}.
+Diversity can also promote C cycling and the accumulation of stable fractions of soil organic carbon (SOC) \citep{khurana2023,liang2025}. Through these stable fractions the community side reconnects with the substrate side: under the C quality--temperature hypothesis, stable fractions are intrinsically more temperature-sensitive than labile ones \citep{bosatta1999}, so soils with more diverse communities would have a more temperature-sensitive respiration through the effect of the community on the substrate. These mixed results make it difficult to decide whether, and to what extent, microbiome features should be incorporated into predictive C flux models \citep{khurana2023,bruni2025}.
+
+Forest management introduces additional interactions between substrate and microbiome, thereby potentially affecting the temperature sensitivity. Stand disturbances such as clear-cutting cause mid-term SOC loss, which may recover as the forest grows back \citep{johannesson2025,menichetti2025}; severe disturbances can reduce short-term respiration rates despite an initial respiration pulse \citep{zhang2018,yang2022}, whereas moderate disturbances typically increase soil respiration \citep{zhang2018}; and retaining slash can mitigate the loss of soil nutrients and soil biota \citep{achat2015,perezizquierdo2025}. Disturbance acts through several pathways at once: it reduces plant primary productivity, alters the soil microclimate \citep{zhang2018}, changes the stand structure that governs C inputs and reshapes the microbial community \citep{makipaa2023,perezizquierdo2025}. Therefore, a change in temperature sensitivity after disturbance can be driven by changes in substrate, microbiome, or their combination. A field experiment that retains or removes slash changes substrate supply, microclimate and the microbial community together, as management does in practice. Its effect on temperature sensitivity cannot be split among these pathways, but being measured in the field, it includes their interactions, as they occur in real forests.
+
+The overall aim of this study was to assess whether the sensitivity of soil respiration to temperature varies with forest management in field conditions, and how different ecological factors (microbial communities, forest stand and soil characteristics), interacting with forest management, are related to it. 
+
+Our research questions were:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  What are the effects of forest canopy disturbances and slash management on soil respiration rates and temperature sensitivity? Are these effects related to the soil microbial community?
+\item
+  To what extent can slash retention after tree logging compensate for the harvest disturbance effects?
+\item
+    Is it possible to improve predictions of soil respiration rates and temperature sensitivity using data on microbial biomass or community composition?
+\end{enumerate}
+
+Research question 2 rests on the fact that slash returns to the soil part of the C and nutrients that harvesting removes, together with a cover that buffers the soil microclimate, so that its retention could offset some of the effects of canopy removal. Research question 3 is relevant because soil C cycling models need to assign a temperature sensitivity to a site from its properties rather than use a single global value. By improving predictions we mean finding generalizable relationships between temperature sensitivity and measurable stand, soil or microbial properties, which, if found, could be introduced into SOC models.
+
+To address these questions, we measured total soil respiration (the combined autotrophic and heterotrophic flux) and microclimatic conditions in the field for 20 to 37 months across three oak forests in Spain, France, and Romania that were subjected to different canopy disturbance intensities. We analysed the sensitivity of soil respiration using a process-based Bayesian model that also accounts for interacting effects of soil moisture and estimates the apparent temperature sensitivity of each plot together with its uncertainty, which we carried into the comparisons between treatments so that we could say which differences are larger than the error of the estimates. We then examined how temperature sensitivity related to stand structural, edaphic, enzymatic and microbial properties measured in the same plots, and whether any of them accounts for the effect of the treatments. Two manipulations were applied in each forest: canopy disturbance (thinning or clear-cutting) and slash management (retention or removal). We could therefore examine how temperature sensitivity relates to these properties among plots of the same forest, where climate, soil and stand history are shared, as well as among the three forests, where differences in the microbial community come together with differences in climate, vegetation and soil, so that a relationship found at one scale need not hold at the other.
+
+\section{Material and methods}\label{material-and-methods}
+
+\subsection{Study forests}\label{study-sites}
+
+The three study forests, all dominated by oak, are in Gamiz, northern Spain, Saint-Christol-d'Albion, southern France, and Dumbravita, central Romania (Supplement 1). Their location, climate, vegetation, soil and treatment and sampling dates are given in Table 1.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Characteristics of the study forests. ``Canopy treated'': month in which the canopy and slash treatments were applied and the area fenced. Respiration record: period, number of measurement dates and of observations used to fit the model (Section~\ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}); in St.~Christol no measurements were made in June and October. Further descriptions of the forests in \citet{perezizquierdo2025} (Gamiz) and \citet{brasseur2025} and \citet{menival2025} (St.~Christol).}
+\label{tab:sites}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+ & Gamiz (Spain) & St.~Christol (France) & Dumbravita (Romania) \\
+\midrule
+Coordinates & 42°49'02''N, 2°37'11''W & 44°02'58''N, 5°32'36''E & 45°46'10''N, 25°28'26''E \\
+Altitude (m) & 580 & 875 & 544 \\
+MAT ($^{\circ}$C) & 12.0 & 10.1 & 7.3 \\
+MAP (mm) & 750 & 980 & 590 \\
+Climate (K\"oppen) & Cfb, oceanic: cold, rainy winters, warm summers & Csa, Mediterranean: mild winters, warm, dry summers & Dfb, humid continental: cold winters, warm to hot summers, precipitation throughout the year \\
+Dominant tree & \emph{Quercus faginea} Lam. & \emph{Quercus pubescens} Willd. & \emph{Quercus robur} L. \\
+Other vegetation & Scattered \emph{Acer campestre} L. and \emph{Fraxinus excelsior} L.; understorey dominated by \emph{Crataegus monogyna} Jacq., \emph{Juniperus communis} L. and \emph{Viburnum lantana} L. & Scattered \emph{Pinus sylvestris} L., \emph{Torminalis glaberrima} L. Crantz and \emph{Castanea sativa} Mill.; understorey of grasses and shrubs such as \emph{C. monogyna} and \emph{Cytisus scoparius} (L.) Link & \emph{Q. robur} monodominant; understorey of grasses \\
+Soil & Luvisol & Calcisol & Luvisol \\
+Canopy treated & Oct 2021 & Apr 2022 & Mar 2022 \\
+Respiration record & Nov 2021--Nov 2024; 29 dates; 3073 obs. & Feb 2023--Sep 2024; 18 dates; 1642 obs. & Jul 2022--Oct 2024; 28 dates; 3314 obs. \\
+Soil sampling & 14 Oct 2021, 27 Jun 2022, 30 May 2023 & 11 Apr 2022, 15 May 2023, 21 May 2024 & 3 May 2022, 13 Jun 2023, 14 May 2024 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The experimental area in each forest covers about 1.5 ha. In each forest, three treatment areas of 0.12 ha each, replicated in four blocks, were delimited. The treatment areas corresponded to a control (no canopy disturbance) and two canopy disturbance treatments where approximately half of the trees (hereafter called CD50) and all trees were removed (hereafter called CD100). The treatment areas from harvesting treatments were in turn divided in two: on half of them the slash (branches and tops left after stem extraction) was mechanically chipped in situ and spread on the soil (+slash hereafter), and on the other half it was removed ($-$slash hereafter). Chipping probably releases labile C faster than whole slash would, so the slash effects reported here refer to chipped slash. Each block therefore had 5 treatments (control, CD50+slash, CD50$-$slash, CD100+slash, CD100$-$slash), which were randomly distributed within the block (Supplement 1). In each of the 5 treatments, two plots were established making a total of 40 plots (4 blocks $\times$ 5 treatments $\times$ 2 replicates; Supplement 1). To minimise edge effects, monitoring plots were positioned in the central area of each 0.12 ha treatment area. In each monitoring plot, a transect of 2 m length was established for monitoring soil respiration, temperature and moisture and soil chemical and microbiological properties (Supplement 1). The treatments were applied, and the whole area fenced, between October 2021 and April 2022 (Table 1).
+
+\subsection{Forest stand and soil characteristics}\label{forest-stand-and-soil-characteristics}
+
+Within each of the control and CD50 stands (n=8), we recorded the number of trees and measured tree diameter at breast height (DBH; 1.3 m) to calculate basal area (m\textsuperscript{2} ha\textsuperscript{-1}). In Gamiz and Dumbravita stand structure was recorded once per block and canopy disturbance level, so the two control plots of a block share one value, as do its four CD50 plots; in St.~Christol it was recorded in each plot. In clear-cut (CD100), all trees were cut and stems removed. Average tree density in the French forest was very high (1472 trees ha\textsuperscript{-1}) compared to the Spanish forest (623 trees ha\textsuperscript{-1}), and especially to the Romanian one, where the tree density was very low (126 trees ha\textsuperscript{-1}) (Supplement 2). In contrast, the mean DBH was the lowest in the forest in France and the highest in Romania (Supplement 2). The forest in Spain showed intermediate values of both tree density and DBH and the lowest basal area (24.3 m\textsuperscript{2} ha\textsuperscript{-1} in the control plots, against 41.7 in France and 32.5 in Romania; Supplement 3). The forest in Spain had the highest pH while the forests in France and Romania had similar ranges of pH to each other (Supplement 2). The highest SOC and nitrogen (N) contents were found in the Spanish forest, while the lowest C content was found in the forest in Romania (soil analyses in Section~\ref{soil-respiration-and-properties}).
+
+The treatments caused a reduction in mean tree density and basal area. In the CD50 treatments compared to the control, the tree density per hectare was reduced by 51\%, 51\% and 34\% and the basal area by 53\%, 37\% and 13\% in the forests in France, Romania, and Spain, respectively.
+
+\subsection{Soil respiration and properties}\label{soil-respiration-and-properties}
+
+Total soil respiration (autotrophic plus heterotrophic, not partitioned) was measured on three collars (10 cm diameter, about 8 cm high, inserted on average 3.5 cm into the soil) along the 2 m transect of each monitoring plot (Supplement 1). The litter layer was included when present, slash pieces larger than the collar were excluded, and herbaceous vegetation inside the collars was removed at each measurement. Respiration (g CO\textsubscript{2} m\textsuperscript{-2} h\textsuperscript{-1}) was measured with a portable infrared gas analyser and soil respiration chamber (EGM-5 and SRC-2, PP Systems, Hitchin, USA) as the linear increase of CO\textsubscript{2} in the headspace, using the combined volume of chamber and collar. All 120 collars of a forest were measured monthly, in one day and in an order randomised among treatments, so that diurnal temperature changes were spread equally over them; the measurement periods are given in Table 1. In St.~Christol, measurements started about ten months after the treatments, against one month in Gamiz and two in Dumbravita; in Dumbravita the modelled series starts in July 2022, when the soil temperature and moisture loggers were installed.
+
+Soil temperature and volumetric moisture at 6 cm depth were logged every 15 minutes by TOMST TMS-4 dataloggers \citep{wild2019} at the end of each transect; the record closest in time to each respiration measurement was used, and moisture was calibrated following \citet{kopecky2021}.
+
+Soil was sampled in three annual campaigns from the establishment of the treatments (dates in Table 1), and the chemical, microbial and enzymatic properties were analysed in every campaign. In each campaign, five cores (4 cm diameter, 0--10 cm below the litter layer, 0.5 m apart) were taken along the transect, in the second and third campaigns along parallel transects 20--50 cm north of the previous one, and pooled into one composite sample per plot. Samples were sieved (5 mm) in the field, stored at $-$20\,°C and freeze-dried before analysis. The pH was measured in distilled water (1:10 w/v), SOC by sulfochromic oxidation (ISO 14235) and N by sulfuric acid mineralization with selenium and sodium sulphate and conversion to ammonium (ISO 11261), measured with a Skalar segmented flow analyser.
+
+\subsection{Microbial biomass}\label{microbial-biomass}
+
+Microbial biomass was estimated by analysing phospholipid fatty acids (PLFAs) following \citet{snajdr2008}. Lipids were extracted using approximately 1g of dry soil with a mixture of chloroform:methanol:phosphate buffer (1:2:0.8) and separated by solid-phase extraction cartridges (HyperSep Silica SPE columns 200 mg/3 mL, Thermo-Fisher Scientific). PLFAs were eluted using 2 mL of methanol. The selected fractions underwent mild alkaline methanolysis and the methyl esters of PLFAs were analysed by gas chromatography-mass spectrometry (GC-MS; 450-GC, 240-MS ion trap detector, Varian, Walnut Creek, CA). The assignment of different signature PLFA followed previous studies \citep{frostegard1993,joergensen2022}. In the polar PLFA fraction, fungal biomass was quantified based on 18:2ω6,9 (fungal PLFA) content; bacterial biomass (total bacterial PLFA) was quantified as a sum of i14:0, i15:0, a15:0, 16:1ω5, 16:1ω7, 16:1ω9, 10Me-16:0, i16:0, i17:0, a17:0, cy17:0, 17:0, 10Me-17:0, 18:1ω7, 10Me-18:0, cy19:0 (of which 10Me-16:0, 10Me-17:0 and 10Me-18:0 were used for actinobacteria). The sum of the selected PLFAs together with 16:0 and 18:1w9 was used as an estimate of total microbial biomass (total PLFA).
+
+\subsection{DNA extraction, sequencing and processing}\label{dna-extraction-sequencing-and-processing}
+
+Genomic DNA was isolated from 0.25 g of freeze-dried soil using a modified protocol based on \citet{sagovamareckova2008}. For each soil sample, two independent extractions were performed, combined, and further purified with the Geneclean Turbo Kit (MP Biomedicals). Amplification of fungal ITS2 was carried out with primers fITS7 and ITS4 \citep{ihrmark2012,white1990}, while the bacterial 16S rRNA V4 region was targeted with primers 515F and 806R \citep{caporaso2012}. Both forward and reverse primers contained barcodes. Each sample was amplified in triplicate PCR reactions. The PCR mixture (25 µl total) consisted of 5 µl 5× Q5 reaction buffer (New England Biolabs), 5 µl 5× Q5 High GC Enhancer (New England Biolabs), 0.5 µl 10 mM dNTP mix (Bioline), 1.5 µl 10 mg ml\textsuperscript{−1} BSA (GeneON), 0.25 µl Q5 High-Fidelity DNA polymerase (New England Biolabs), 1 µl of each primer (10 µM; Sigma-Aldrich), 1 µl template DNA, and 9.75 µl nuclease-free water. Amplicons were purified with the MinElute PCR Purification Kit (Qiagen), pooled, and library preparation was performed using the TruSeq DNA PCR-Free Kit (Illumina). Sequencing was conducted on an Illumina MiSeq platform with paired-end 2 × 250 bp reads.
+
+Raw reads were processed using the SEED 2.0 pipeline \citep{vetrovsky2018}. Paired-end sequences were merged with fastq-join \citep{aronesty2013} and reads with an average quality score below 30 were discarded. For the fungal dataset, the ITS2 region was extracted with ITSx v1.0.8 \citep{bengtssonpalme2013}. After chimera removal, the remaining reads were clustered into operational taxonomic units (OTUs) at 97\% sequence similarity using the UPARSE algorithm implemented in USEARCH \citep{edgar2013}. For each OTU, the most abundant sequence was taken as the representative. Taxonomic assignment was carried out with BLASTn against the UNITE v10 database for fungi \citep{abarenkov2024} and Silva v138.1 for bacteria \citep{quast2013}. Any sequences assigned to non-fungal or non-bacterial taxa were excluded from further analyses.
+
+After discarding the singletons, OTU tables were randomly subsampled to 4000 sequences per sample for ITS2 and 6000 sequences per sample for 16S to consider differences in sequencing depth between different samples. Richness (fungal and bacterial) in this article refers to the number of OTUs, i.e. the observed number of OTUs. Raw sequencing data are available in the NCBI Sequence Read Archive under BioProject accession PRJNA1321940.
+
+\subsection{Enzyme activity assays}\label{enzyme-activity-assays}
+
+Potential extracellular enzyme activities (cellobiohydrolase, β-glucosidase, β-galactosidase, \textit{N}-acetylglucosaminidase (chitinase), acid phosphatase, β-xylosidase, lipase, α-glucosidase) were determined following the protocol described in \citet{stursova2011} using methylumbelliferone-conjugated substrates. Briefly, 0.25 g of freeze-dried soil was suspended in 50 mL of 50 mM sodium acetate buffer (pH 5.0) to prepare homogenates for enzyme assays. Substrate solutions were then added to the soil slurries, and fluorescence of liberated methylumbelliferone (MUF) was recorded. To ensure comparability among the forests, a standardised measurement protocol was followed, where reactions were carried out in multiwell plates at 40\,°C, with fluorescence monitored between 5 and 125 min using a TECAN Infinite microplate reader (Austria) at excitation/emission wavelengths of 355/460 nm. Final enzyme activities, corrected for blanks, were calculated using calibration curves prepared by mixing MUF with sample suspensions.
+
+\subsection{Data analysis framework}\label{data-analysis-framework}
+
+\subsubsection{Summary of the data analysis approach}\label{summary-of-the-data-analysis-approach}
+
+The analysis has four steps, moving from linear models, the most transparent test of an effect, to a process-based model, able to take in more complex hypotheses and interactions; Supplement 4 shows the data flow.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \emph{Treatment effects} on stand, soil and microbial properties and on total soil respiration were tested with linear mixed-effect models, with forest as a random effect, and with canopy disturbance, slash treatment and their interaction as factors on the disturbed plots (Section~\ref{step-1-analysis-of-treatment-effects}).
+\item
+  \emph{Linear correlates of the respiration rate.} Each plot property was related to respiration on its own, in three comparisons (all plots together, among plots of the same forest, and among plots of the same forest and treatment), with a mixed model that accounts for the three campaigns of each plot, to rank the properties by how clearly each relates to the rate among plots of the same forest; the six highest-ranked were then combined to test how well they predict the rate in plots and in a forest not used for fitting, in cross-validation (Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}).
+\item
+  \emph{Bayesian process-based model.} Respiration in each plot responds to temperature and moisture over time through nonlinear and interacting functions whose forms are well established: a Lloyd--Taylor temperature response and a Gaussian moisture response with an optimum, multiplying a respiration rate at a reference temperature. A Bayesian process-based model fitted to each plot's time series  separates these components, and in doing so isolates the temperature sensitivity (E\textsubscript{0}) as one parameter per plot, with its uncertainty, and estimates the effects of the treatments on it (Section~\ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}).
+\item
+  \emph{Correlates of the temperature sensitivity.} The same procedure was applied to E\textsubscript{0}, which has one value per plot, and a path model tested whether the slash effect on E\textsubscript{0} passed through fungal biomass or the fungi:bacteria ratio (Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}).
+\end{enumerate}
+
+The significance threshold was $\alpha$ = 0.05 throughout; steps 1, 2 and 4 were run in R (version 4.3.1) with a fixed random seed (123).
+
+\subsubsection{Step 1: analysis of treatment effects}\label{step-1-analysis-of-treatment-effects}
+
+Treatment effects on stand structural descriptors (e.g., mean DBH and tree density), soil properties, enzymatic activities, and microbial variables were analysed using mixed-effects models with treatment as a fixed effect and forest as a random effect (response \textasciitilde{} treatment + (1\textbar forest)), accounting for the dependence among plots of the same forest. Estimated marginal means were computed for each treatment level, and pairwise differences between them were tested with Šidák-adjusted $P$-values. To examine the treatment responses in each forest, we also performed one-way ANOVA treating each forest×treatment combination as a separate group, followed by pairwise comparisons of all combinations with Šidák-adjusted $P$-values (Supplement 3). Seasonal patterns in soil respiration were also examined per season with a mixed model on the individual measurements, with the 15 forest×treatment combinations as fixed effect and plot and collar as nested random intercepts, followed by the same pairwise comparisons (Supplement 5).
+ Because the four disturbance treatments cross two canopy disturbance levels (CD50, CD100) with two slash levels (retained, removed), each response was also analysed on the 96 disturbed plots with canopy disturbance, slash treatment and their interaction as fixed effects and forest and plot as random intercepts (Supplement 6).
+
+\subsubsection{Steps 2 and 4: correlates of respiration and of its temperature sensitivity}\label{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}
+
+Steps 2 and 4 ask which plot properties correlate with the respiration rate (step 2) and with its temperature sensitivity, E\textsubscript{0} (step 4), and use a similar procedure for both.
+
+The analysis has three parts: the first two were applied to both the respiration rate and E\textsubscript{0}, the third to E\textsubscript{0} only.
+
+First, each of the predictors (listed below) was related to the response in three comparisons: among all plots together, so that the differences among the three forests contribute; among plots of the same forest (the forest means removed from predictor and response, so that each plot is compared only with the plots of its own forest, and the three forests are then analysed together); and among plots of the same forest and treatment (the mean of each forest $\times$ treatment group removed, so that each plot is compared only with plots of the same treatment in the same forest). 
+In each comparison we fitted a linear regression of the response against one predictor at a time, both standardised (mean subtracted and divided by the standard deviation), so that the slopes can be compared among predictors. For E\textsubscript{0}, which has one value per plot, the slope of this regression is the Pearson correlation; for the respiration rate, measured at three campaigns per plot, the same regression included also a plot random intercept, so that the three campaigns of a plot are not counted as independent observations.
+Predictors were ranked by the \textit{P}-value of their relationship among plots of the same forest. For each predictor we also report the share of its variance that lies among the three forests (share among forests; Table 5): a share close to 1 means that the predictor differs among forests but hardly among plots of the same forest.
+
+Second, a relationship with one predictor does not show whether the predictors can predict the response, which is what research question 3 asks. We therefore extended the same regression from one to six predictors, the six highest-ranked (with the plot random intercept for the respiration rate), and judged its predictive power in two cross-validations: on plots, leaving out one fifth of the plots at a time (all campaigns of a plot in the same fifth), which tests prediction in the same forests; and on forests, leaving out one forest at a time, which tests prediction in a forest not used for fitting. The cross-validation on forests was also run for each predictor alone (Supplement 9).
+
+Third, the first two parts relate the response to the measured properties of the plots, and cannot show whether the microbial changes that accompanied slash removal explain its effect on E\textsubscript{0}. For this question we used a path model (structural equation model; Supplement 16) on the 96 disturbed plots. The model was fitted twice, once with fungal biomass and once with the fungi:bacteria ratio: fungal biomass because, of the microbial variables, it changed most with slash (Supplement 6), and the ratio because it describes the balance between fungi and bacteria rather than the amount of fungi. 
+Each version has three arrows: from slash removal to the chosen microbial property, from the chosen microbial property to E\textsubscript{0} (posterior median), and from slash removal to E\textsubscript{0}; canopy disturbance and forest are accounted for in both the chosen microbial property and E\textsubscript{0}.
+The model splits the slash effect on E\textsubscript{0} into two parts. The first part follows the arrows from slash removal to the chosen microbial property and from the chosen microbial property to E\textsubscript{0}: it is the change in the chosen microbial property caused by slash removal multiplied by the change in E\textsubscript{0} per unit of that property. The remaining part, the arrow from slash removal to E\textsubscript{0}, is what is left of the slash effect once the part through the chosen microbial property is removed; it absorbs every other route, for instance through substrate supply or microclimate, and their interactions. Intervals include both the variation among plots and the uncertainty of the plot E\textsubscript{0}: as for the treatment effects, the model was refitted on each of the 1500 posterior draws of the plot E\textsubscript{0}, with the sampling error of each estimate added.
+
+For step 2 (soil respiration), each soil sample was paired with the respiration measurement of the same plot closest in time, so the microbial and enzymatic properties of each sampling campaign were related to the respiration rate, soil temperature and moisture measured at that time. For step 4 (considering E\textsubscript{0}), the microbial and enzymatic properties were averaged over the three sampling campaigns, giving one value per plot, and related to the plot-level E\textsubscript{0} from step 3. E\textsubscript{0} is a single value for the whole respiration record of a plot, so the matching microbial quantity is the plot's average state over that record. Whether this averaging is valid was checked by computing the correlations with E\textsubscript{0} for each campaign separately and by testing whether the differences between plots persisted across campaigns (Supplement 7).
+
+Both the respiration rate and E\textsubscript{0} were related to the same stand structural (tree density, basal area, mean DBH), edaphic (SOC, total N, pH), enzymatic (β-glucosidase, acid phosphatase, β-xylosidase, chitinase, cellobiohydrolase, β-galactosidase, α-glucosidase, lipase) and microbial properties (fungal biomass, bacterial biomass, actinobacteria, total biomass, fungi:bacteria ratio, bacterial and fungal richness). For the respiration rate we added climatic predictors: soil temperature, soil moisture and an annual harmonic of the sampling date (a sine and a cosine of the day of the year over a one-year period, $\sin(2\pi t/365)$ and $\cos(2\pi t/365)$ with $t$ the day of the year of the sampling). For E\textsubscript{0} we did not, because soil temperature and moisture drive respiration and already enter the model that estimates E\textsubscript{0}; we added instead the Shannon index and the evenness of the bacterial and fungal communities. Each response therefore had 25 predictors.
+
+The correlations of the soil, enzyme and microbial predictors with the respiration rate and E\textsubscript{0} were computed on all 120 plots, those of the stand-structure predictors only on the 72 plots that still had trees (control, CD50+slash and CD50$-$slash). In the clear-cut plots mean DBH is not defined, and tree density and basal area are zero. Including these plots would treat a clear-cut as the limit case of the stand-structure gradient, which is ecologically unlikely, since a clear-cut differs from a sparse stand in more than tree size or number, and a correlation with stand structure would then mainly capture the difference between clear-cut and wooded plots, that is, the canopy disturbance treatment, whose effect is estimated directly (Section \ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}). Therefore, we computed the stand-structure correlations only on plots with trees, so that the stand predictors describe how stands differ in tree size and density.
+
+\subsubsection{Step 3: Bayesian process-based model to estimate the temperature sensitivity}\label{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}
+
+A Bayesian model was used to estimate the temperature sensitivity of each plot from its whole respiration time series (averaged per plot over its three collars). Respiration $R$ in plot $p$ of forest $s$ on measurement date $d$ is described as the product of four terms:
+
+\begin{equation*}
+R = R_{\mathrm{ref},p}\,\exp\!\left[E_{0,p}\left(\frac{1}{T_\mathrm{ref}-T_0}-\frac{1}{T-T_0}\right)\right]\,\xi_{M,p}\,\exp(\gamma_{s,d})
+\end{equation*}
+
+where:
+\begin{itemize}
+\item $R_{\mathrm{ref},p}$ is the respiration rate of plot $p$ at the reference temperature $T_\mathrm{ref}$ = 15\,°C and optimal moisture (g CO\textsubscript{2} m\textsuperscript{-2} h\textsuperscript{-1});
+\item the exponential term is the temperature response \citep{lloyd1994}, with $T$ the soil temperature (K), $E_{0,p}$ the temperature sensitivity of plot $p$ (K) and $T_0$ = 227.13 K;
+\item $\xi_{M,p}$ is the moisture response of plot $p$, between 0 and 1 (defined below);
+\item $\exp(\gamma_{s,d})$ is the effect of measurement date $d$ in forest $s$, shared by all plots of that forest.
+\end{itemize}
+The subscripts give the levels on which the model is stratified (plot $p$, forest $s$, measurement date $d$); the stratification is described below.
+
+Writing the temperature response at a reference temperature makes $R_{\mathrm{ref},p}$ and $E_{0,p}$ separate parameters of each plot, so that a plot where respiration is lower than in its neighbours does not have to be represented by a different temperature sensitivity. The multiplicative structure allows independent estimation of temperature sensitivity and moisture effects, preventing moisture-related variance from spilling over into the temperature sensitivity parameters. We used a lognormal likelihood function to better accommodate the strictly positive, right-skewed distributions characteristic of ecosystem flux measurements.
+
+The temperature response follows \citet{lloyd1994}. The parameter E\textsubscript{0} expresses the steepness of the respiration-temperature relationship, an empirical analogue of the Arrhenius activation energy E\textsubscript{a}, with T\textsubscript{0} the temperature at which respiration would approach zero. We chose the Lloyd-Taylor form rather than an exponential function with a fixed Q\textsubscript{10} because its temperature sensitivity declines as temperature rises, as observed in soils \citep{lloyd1994}, whereas a fixed Q\textsubscript{10} is valid only within narrow temperature ranges \citep{moinet2025}, which makes the Lloyd-Taylor form better suited to comparisons among sites that differ in temperature. In this form E\textsubscript{0} is a single parameter of each plot, from which a temperature-dependent Q\textsubscript{10} follows.
+
+For comparison with other studies, the estimates were also converted to Q\textsubscript{10} over 15--25\,°C (Supplement 10).
+
+Soil moisture (\(M\)) effects followed a Gaussian response function:
+
+\[\xi_{M,p} = \exp\left[-a_p\,(M - M_{\mathrm{opt},p})^{2}\right]\]
+
+where $M_{\mathrm{opt},p}$ is the optimal soil moisture of plot $p$ and $a_p$ controls its sensitivity to moisture variations. This formulation ensures the moisture response equals 1 at $M = M_{\mathrm{opt},p}$ and decreases symmetrically toward zero as moisture deviates in either direction, capturing the well-documented unimodal relationship arising from biological constraints at both dry (substrate diffusion limitation) and wet (oxygen limitation) extremes \citep{moyano2013}.
+
+Respiration might also changes over the year for reasons other than temperature and moisture, such as root activity, litter inputs and phenology. The model represents their combined effect with one effect stratified for each measurement date in each forest, $\gamma_{s,d}$, shared by all plots of the forest. We preferred date effects to a fixed seasonal function, such as a sigmoid or an annual harmonic, because they impose no shape on the seasonal course. A fixed function would also compete with temperature for the same variation, since soil temperature itself follows the annual cycle closely: one annual harmonic reproduces 94\% of the variation of the temperature term in a typical plot (range 74--98\%; Supplement 11).
+
+The model is stratified on four levels (Table 2): plot, forest, forest and measurement date, and global. At the plot level, each plot has its own $R_{\mathrm{ref},p}$, $E_{0,p}$ and moisture parameters ($a_p$, $M_{\mathrm{opt},p}$). At the forest level, each forest has a mean $\log R_\mathrm{ref}$ ($\mu_{R,s}$), a baseline temperature sensitivity ($\mu_{E,s}$, the expected $\log E_0$ of its control plots) and three treatment effects on $\log E_0$, estimated separately for each forest so that each forest can respond differently to the same treatment: canopy disturbance (disturbed against control), its intensity (CD100 against CD50) and slash removal (removed against retained slash). At the level of forest and measurement date, each of the 75 combinations has an effect $\gamma_{s,d}$, shared by all plots of the forest. At the global level, the spreads $\tau_R$, $\tau_E$ and $\tau_\gamma$ set how far plot and date values can depart from their forest values: a plot whose own measurements carry little information is pulled towards the value expected for its forest and treatment (partial pooling). All levels are estimated together, so that each informs the others. The formulas are given in Supplement 12.
+
+The model treats canopy disturbance and slash treatment as additive in their effect on E\textsubscript{0}. Whether they interact was tested separately, with a multiple linear regression of the plot E\textsubscript{0} (posterior medians) of the 96 disturbed plots on forest, canopy disturbance, slash treatment and the interaction of the last two, for the three forests together and for each forest separately.
+
+The baseline $\mu_{E,s}$ receives a prior centred on the value reported by \citet{lloyd1994}, 308.56 K, with a log-scale standard deviation of 0.2 (95\% of the prior between 208 and 457 K). Because E\textsubscript{0} is estimated mainly from the small temperature differences among plots measured on the same day, the baseline is partly informed by this prior, whereas the differences between treatments are informed by the data (Supplement 11, test B). Treatment effects on E\textsubscript{0} are reported as posterior medians with 95\% intervals and the percentage of the posterior in which the effect is positive; a difference is called significant when its 95\% interval excludes zero, the Bayesian counterpart of \textit{P} $<$ 0.05. The plot-level posterior medians of E\textsubscript{0} are the values used in step 4 and in the tables and figures.
+
+The model was written in Stan and fitted with CmdStan 2.36.0; all parameters had $\hat{R} \le$ 1.01, with no divergent transitions, and the sampler settings and convergence diagnostics are given in Supplement 12. The model reproduced the plot-level respiration time series with R\textsuperscript{2} = 0.67, with predictions taken as the means of the posterior distributions, and its residuals showed no systematic structure against temperature, moisture, or month of the year (Supplement 13). Table 2 gives the parameters with their stratification, priors and posterior summaries.
+
+The structure of the model was chosen by comparing it with alternatives, each changing one element (Supplement 11). In a model with one scaling factor and one annual harmonic per forest (M0 in Supplement 11), the plot-level E\textsubscript{0} absorbed differences in the respiration rate at the reference temperature ($R_\mathrm{ref}$) between plots; for this reason $R_\mathrm{ref}$ is estimated per plot, and the seasonal course is represented by the date effects $\gamma_{s,d}$ rather than by an annual harmonic. Giving each plot its own annual harmonic instead removed the treatment differences in E\textsubscript{0} (test A), for reasons discussed in Section~\ref{parameter-estimation-challenges}. A further fit was restricted to the twelve months common to all three forests (Supplement 11). As a check that does not use the model, the seasonal amplitude of respiration was compared with that of temperature in each plot (Supplement 14).
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\small
+\caption{Parameters of the model, their stratification, priors and posterior summaries (median and 95\% interval; plot- and date-level parameters: range of the posterior medians). Plot $p$, forest $s$, measurement date $d$, observation $i$ ($y_i$ measured, $\hat{y}_i$ modelled respiration); $x_p$ = 1 for plots in the treatment, 0 otherwise. Treatment effects act on $\log E_0$ and are given as percentage change of E\textsubscript{0}; for slash and CD100 also in K on the scale of the disturbed plots, with the percentage of the posterior in which the effect is positive.}
+\label{tab:priors}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Parameter & Description & Stratification & Prior & Posterior \\
+\midrule
+$R_{\mathrm{ref},p}$ & Respiration at 15\,$^\circ$C and optimal moisture (g CO$_2$ m$^{-2}$ h$^{-1}$) & Plot & $\log R_{\mathrm{ref},p} \sim N(\mu_{R,s}, \tau_R)$ & 0.28--0.867 (plot medians) \\
+$\mu_{R,s}$ & Forest mean of $\log R_\mathrm{ref}$ (shown as $\exp(\mu_{R,s})$, g CO$_2$ m$^{-2}$ h$^{-1}$) & Forest & $N(\log 0.4, 1)$ & France: 0.554 (0.462 to 0.66)\newline Romania: 0.509 (0.434 to 0.592)\newline Spain: 0.446 (0.382 to 0.516) \\
+$\tau_R$ & Spread of $\log R_{\mathrm{ref},p}$ around $\mu_{R,s}$ & Global & $N^+(0, 0.5)$ & 0.222 (0.194--0.258) \\
+$E_{0,p}$ & Temperature sensitivity (Lloyd--Taylor, K) & Plot & $\log E_{0,p} \sim N(\eta_{E,p}, \tau_E)$ & 139--267 (plot medians) \\
+$\eta_{E,p}$ & Expected $\log E_{0,p}$ for the forest and treatment of plot $p$ & Plot, from forest terms & $\eta_{E,p} = \mu_{E,s} + \beta^{\mathrm{dist}}_s x^{\mathrm{dist}}_p + \beta^{\mathrm{CD100}}_s x^{\mathrm{CD100}}_p + \beta^{\mathrm{slash}}_s x^{\mathrm{slash}}_p$ (no prior of its own) & -- \\
+$\mu_{E,s}$ & Baseline temperature sensitivity: expected $\log E_0$ of the control plots of forest $s$ (shown as $\exp(\mu_{E,s})$, K) & Forest & $N(\log 308.56, 0.2)$ & France: 198 (154 to 250)\newline Romania: 179 (141 to 225)\newline Spain: 186 (144 to 235) \\
+$\beta^{\mathrm{dist}}_s$ & Disturbed vs control (\% of $E_0$) & Forest & $N(0, 0.2)$ & France: $-$12 ($-$27 to 8)\newline Romania: $-$6 ($-$21 to 11)\newline Spain: 0 ($-$18 to 22) \\
+$\beta^{\mathrm{CD100}}_s$ & CD100 vs CD50 (\% of $E_0$) & Forest & $N(0, 0.2)$ & France: 4 ($-$10 to 20); +7 K ($-$20 to 35), 68\%\newline Romania: 26 (11 to 43); +43 K (19 to 69), 100\%\newline Spain: 0 ($-$14 to 16); $-$1 K ($-$33 to 29), 48\%\newline Mean of the forests: +16 K (1 to 32), 98\%\newline Romania $-$ mean of the others: +40 K (7 to 74), 99\% \\
+$\beta^{\mathrm{slash}}_s$ & Slash removed vs retained (\% of $E_0$) & Forest & $N(0, 0.2)$ & France: 11 ($-$5 to 29); +20 K ($-$10 to 47), 91\%\newline Romania: $-$3 ($-$15 to 11); $-$6 K ($-$30 to 19), 33\%\newline Spain: 17 (2 to 38); +32 K (3 to 63), 98\%\newline Mean of the forests: +16 K ($-$2 to 32), 96\%\newline Romania $-$ mean of the others: $-$32 K ($-$62 to $-$1), 2\% \\
+$\tau_E$ & Spread of $\log E_{0,p}$ around $\eta_{E,p}$ & Global & $N^+(0, 0.2)$ & 0.146 (0.1--0.2) \\
+$a_p$ & Moisture sensitivity (Gaussian) & Plot & $\log a_p \sim N(\log 5, 0.5)$ & 3.03--9.83 (plot medians) \\
+$M_{\mathrm{opt},p}$ & Optimal moisture (m$^3$ m$^{-3}$) & Plot & $\log M_{\mathrm{opt},p} \sim N(\log 0.3, 0.3)$ & 0.191--0.518 (plot medians) \\
+$\gamma_{s,d}$ & Effect of measurement date $d$ in forest $s$ (log scale; 75) & Forest $\times$ date & $\gamma_{s,d} \sim N(0, \tau_\gamma)$ & $-$1.09--0.718 (medians) \\
+$\tau_\gamma$ & Spread of the date effects & Global & $N^+(0, 1)$ & 0.346 (0.292--0.416) \\
+$\sigma$ & Scale of the lognormal likelihood & Global & $y_i \sim \mathrm{LogNormal}(\log \hat{y}_i, \sigma)$; $\sigma \sim \mathrm{Exp}(2)$ & 0.365 (0.36--0.371) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Results}\label{results}
+
+\subsection{Soil respiration, soil properties and their response to treatments}\label{effects-of-canopy-disturbance-treatments-on-soil-respiration-and-soil-properties}
+
+\paragraph{Respiration rates}
+Soil respiration exhibited strong seasonal variation in all forests and treatments, peaking in summer and reaching minimum values in winter (Figure 1, Table 3). Differences among forests were more pronounced than treatment effects, with the lowest soil respiration in France and higher and more variable soil respiration across seasons in Romania and Spain (Figure 1, Supplement 5).
+
+\paragraph{Treatment effects on respiration}
+Forest management treatments had generally weak effects on total soil respiration, both when averaged over the three forests and the seasons (Table 3) and in each season and forest, where the treatment groups largely overlapped (Supplement 5); CD100+slash had the highest mean soil respiration, although not above the control (Table 3). There were three exceptions. Slash removal after thinning or clear-cutting (CD50$-$slash and CD100$-$slash) significantly reduced soil respiration in Spain across all seasons compared to the control (Figure 1, Supplement 5). In France, the CD100+slash treatment showed the highest autumn soil respiration across the dataset, while in Romania the CD100+slash treatment reached the highest summer value (Figure 1, Supplement 5). On the 96 disturbed plots, slash removal lowered soil respiration by 13\% compared with slash retention (Supplement 6).
+
+\paragraph{Treatment effects on soil and microbial properties}
+Averaged over the three forests, some soil properties and enzyme activities departed from the control only in clear-cut plots with slash removed (CD100$-$slash), whereas clear-cut plots with slash retained (CD100+slash) did not differ from the control in any of them (Table 3).
+Specifically, soil pH, averaged over the three forests, was 0.2 units higher in CD100$-$slash than in the control (Table 3). In each forest separately, a difference in pH was recorded only in Spain, where CD100$-$slash was 0.56 units above the control (Supplement 3); soil pH in CD100+slash did not differ from the control in any forest.
+Averaged over the three forests, SOC content did not differ among treatments; in Spain, CD50$-$slash had about a quarter less SOC and less total soil N than the control (Supplement 3). Averaged over the three forests, total soil N was lower in CD100$-$slash than in the control (Table 3), with the other treatments exhibiting intermediate values. Enzyme activities were generally lowest in the CD100$-$slash treatment, and acid phosphatase, chitinase and lipase were significantly lower there than in the control (Table 3).
+
+Microbial biomass followed the same pattern: averaged over the three forests, total, fungal and bacterial biomass were lower than in the control only in CD100$-$slash (Table 4).
+In each forest separately, only fungal biomass in France differed, being lower in CD100$-$slash than in the control (Supplement 3).
+Averaged over the three forests, the fungi:bacteria ratio was highest in CD50+slash, significantly above the other disturbance treatments but not above the control (Table 4).
+
+Soil temperature was higher in Spain and Romania than in France across all treatments (Supplement 2), and it increased with canopy disturbance intensity, with the CD100$-$slash treatment showing the highest temperatures, 2.3\,°C above the controls (Table 4). Soil moisture differed among forests, the French forest being wetter than those in Spain and Romania (Supplement 2), but not among treatments when averaged over the three forests (Table 4).
+
+On the 96 disturbed plots, the difference between plots with slash removed and plots with slash retained was similar after thinning (CD50$-$slash vs CD50+slash) and after clear-cutting (CD100$-$slash vs CD100+slash) for every variable (no significant canopy disturbance × slash interaction; Supplement 6).
+Compared with slash retention, slash removal raised soil temperature and lowered fungal biomass by 31\%, the fungi:bacteria ratio by 18\%, total microbial biomass by 17\%, bacterial biomass by 15\%, actinobacteria biomass by 11\% and bacterial richness by 3.5\% (relative to the mean of the slash-retained plots, in a model with forest and canopy disturbance as factors; all \textit{P} $<$ 0.02); by forest, fungal biomass was 48\% lower in Spain, 24\% lower in France and 11\% lower (not significant) in Romania. Clear-cutting, compared with thinning, lowered fungal biomass, the fungi:bacteria ratio and the activities of acid phosphatase, chitinase, lipase and $\beta$-xylosidase, and raised soil pH, fungal richness and soil moisture. Disturbed plots differed from the controls only in soil temperature, which was higher.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Canopy disturbance (CD) and slash management effects on soil respiration, soil properties and enzymatic activities, averaged over the three forests. Values are estimated marginal means $\pm$ standard errors from mixed-effects models with forest as a random effect (response $\sim$ treatment + (1$|$forest)). Letters indicate statistically homogeneous groups based on estimated marginal means with \v{S}id\'ak correction for multiple comparisons; different letters indicate significant differences ($\alpha$ = 0.05). Significance levels: *** \textit{P} $<$ 0.001, ** \textit{P} $<$ 0.01, * \textit{P} $<$ 0.05, ns = not significant. Treatment labels are abbreviated: CD50$\pm$ and CD100$\pm$ denote 50\% and 100\% canopy disturbance with ($+$) and without ($-$) slash retention. Dashes mark treatments where the variable is undefined.}
+\label{tab:treatment-soil}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}ll r *{5}{r}@{}}
+\toprule
+Variable & Units & \textit{P} & Control & CD50+ & CD50$-$ & CD100+ & CD100$-$ \\
+\midrule
+Soil respiration & g CO$_2$ m$^{-2}$ h$^{-1}$ & 0.017\,* & 0.53 $\pm$ 0.09\textsuperscript{ab} & 0.58 $\pm$ 0.09\textsuperscript{ab} & 0.51 $\pm$ 0.09\textsuperscript{a} & 0.66 $\pm$ 0.09\textsuperscript{b} & 0.53 $\pm$ 0.09\textsuperscript{ab} \\
+SOC & \% & 0.353\,ns & 4.92 $\pm$ 0.89\textsuperscript{a} & 4.99 $\pm$ 0.89\textsuperscript{a} & 4.75 $\pm$ 0.89\textsuperscript{a} & 5.08 $\pm$ 0.89\textsuperscript{a} & 4.58 $\pm$ 0.89\textsuperscript{a} \\
+Total N & \% & 0.013\,* & 0.29 $\pm$ 0.06\textsuperscript{b} & 0.29 $\pm$ 0.06\textsuperscript{b} & 0.27 $\pm$ 0.06\textsuperscript{ab} & 0.27 $\pm$ 0.06\textsuperscript{ab} & 0.25 $\pm$ 0.06\textsuperscript{a} \\
+pH & dimensionless & $<$0.001\,*** & 5.62 $\pm$ 0.40\textsuperscript{a} & 5.69 $\pm$ 0.40\textsuperscript{ab} & 5.61 $\pm$ 0.40\textsuperscript{a} & 5.78 $\pm$ 0.40\textsuperscript{ab} & 5.83 $\pm$ 0.40\textsuperscript{b} \\
+$\beta$-glucosidase & nmol min$^{-1}$ g$^{-1}$ & 0.021\,* & 6446 $\pm$ 2184\textsuperscript{ab} & 6716 $\pm$ 2184\textsuperscript{b} & 6248 $\pm$ 2184\textsuperscript{ab} & 6045 $\pm$ 2184\textsuperscript{ab} & 4347 $\pm$ 2184\textsuperscript{a} \\
+Acid phosphatase & nmol min$^{-1}$ g$^{-1}$ & 0.005\,** & 21884 $\pm$ 6493\textsuperscript{b} & 22623 $\pm$ 6493\textsuperscript{b} & 22016 $\pm$ 6493\textsuperscript{b} & 19578 $\pm$ 6493\textsuperscript{ab} & 16075 $\pm$ 6493\textsuperscript{a} \\
+$\beta$-xylosidase & nmol min$^{-1}$ g$^{-1}$ & 0.021\,* & 1898 $\pm$ 649\textsuperscript{ab} & 1810 $\pm$ 649\textsuperscript{ab} & 2130 $\pm$ 649\textsuperscript{b} & 1724 $\pm$ 649\textsuperscript{ab} & 1522 $\pm$ 649\textsuperscript{a} \\
+Chitinase & nmol min$^{-1}$ g$^{-1}$ & 0.011\,* & 1828 $\pm$ 752\textsuperscript{b} & 1733 $\pm$ 752\textsuperscript{ab} & 1764 $\pm$ 752\textsuperscript{ab} & 1410 $\pm$ 752\textsuperscript{ab} & 1179 $\pm$ 752\textsuperscript{a} \\
+Cellobiohydrolase & nmol min$^{-1}$ g$^{-1}$ & 0.101\,ns & 1505 $\pm$ 661\textsuperscript{a} & 1677 $\pm$ 661\textsuperscript{a} & 1443 $\pm$ 661\textsuperscript{a} & 1407 $\pm$ 661\textsuperscript{a} & 970.9 $\pm$ 660.6\textsuperscript{a} \\
+$\beta$-galactosidase & nmol min$^{-1}$ g$^{-1}$ & 0.681\,ns & 1442 $\pm$ 502\textsuperscript{a} & 1402 $\pm$ 502\textsuperscript{a} & 1339 $\pm$ 502\textsuperscript{a} & 1241 $\pm$ 502\textsuperscript{a} & 1164 $\pm$ 502\textsuperscript{a} \\
+$\alpha$-glucosidase & nmol min$^{-1}$ g$^{-1}$ & 0.144\,ns & 865.1 $\pm$ 363.5\textsuperscript{a} & 769.5 $\pm$ 363.5\textsuperscript{a} & 831.1 $\pm$ 363.5\textsuperscript{a} & 739.8 $\pm$ 363.5\textsuperscript{a} & 608.8 $\pm$ 363.5\textsuperscript{a} \\
+Lipase & nmol min$^{-1}$ g$^{-1}$ & 0.010\,** & 72760 $\pm$ 14216\textsuperscript{b} & 70946 $\pm$ 14216\textsuperscript{b} & 66728 $\pm$ 14216\textsuperscript{ab} & 63648 $\pm$ 14216\textsuperscript{ab} & 55079 $\pm$ 14216\textsuperscript{a} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Canopy disturbance (CD) and slash management effects on microbial variables, soil temperature and soil moisture, averaged over the three forests. Values are estimated marginal means $\pm$ standard errors from mixed-effects models with forest as a random effect (response $\sim$ treatment + (1$|$forest)). Letters indicate statistically homogeneous groups based on estimated marginal means with \v{S}id\'ak correction for multiple comparisons; different letters indicate significant differences ($\alpha$ = 0.05). Significance levels: *** \textit{P} $<$ 0.001, ** \textit{P} $<$ 0.01, * \textit{P} $<$ 0.05, ns = not significant. Treatment labels are abbreviated: CD50$\pm$ and CD100$\pm$ denote 50\% and 100\% canopy disturbance with ($+$) and without ($-$) slash retention. Dashes mark treatments where the variable is undefined.}
+\label{tab:treatment-microbial}
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}ll r *{5}{r}@{}}
+\toprule
+Variable & Units & \textit{P} & Control & CD50+ & CD50$-$ & CD100+ & CD100$-$ \\
+\midrule
+Fungal biomass & $\mu$g PLFA g$^{-1}$ soil & $<$0.001\,*** & 1.12 $\pm$ 0.45\textsuperscript{bc} & 1.28 $\pm$ 0.45\textsuperscript{c} & 0.91 $\pm$ 0.45\textsuperscript{ab} & 1.01 $\pm$ 0.45\textsuperscript{abc} & 0.67 $\pm$ 0.45\textsuperscript{a} \\
+Bacterial biomass & $\mu$g PLFA g$^{-1}$ soil & 0.003\,** & 11.1 $\pm$ 1.3\textsuperscript{b} & 10.9 $\pm$ 1.3\textsuperscript{ab} & 9.75 $\pm$ 1.30\textsuperscript{ab} & 11.3 $\pm$ 1.3\textsuperscript{b} & 9.03 $\pm$ 1.30\textsuperscript{a} \\
+Actinobacteria biomass & $\mu$g PLFA g$^{-1}$ soil & 0.004\,** & 1.4 $\pm$ 0.1\textsuperscript{b} & 1.41 $\pm$ 0.13\textsuperscript{b} & 1.31 $\pm$ 0.13\textsuperscript{ab} & 1.36 $\pm$ 0.13\textsuperscript{ab} & 1.16 $\pm$ 0.13\textsuperscript{a} \\
+Total biomass & $\mu$g PLFA g$^{-1}$ soil & $<$0.001\,*** & 17.7 $\pm$ 2.7\textsuperscript{b} & 17.9 $\pm$ 2.7\textsuperscript{b} & 15.7 $\pm$ 2.7\textsuperscript{ab} & 18.1 $\pm$ 2.7\textsuperscript{b} & 14.2 $\pm$ 2.7\textsuperscript{a} \\
+Fungi:bacteria ratio & ratio (PLFA) & $<$0.001\,*** & 0.09 $\pm$ 0.03\textsuperscript{ab} & 0.11 $\pm$ 0.03\textsuperscript{b} & 0.08 $\pm$ 0.03\textsuperscript{a} & 0.08 $\pm$ 0.03\textsuperscript{a} & 0.07 $\pm$ 0.03\textsuperscript{a} \\
+Bacterial richness & no. of OTUs & 0.010\,** & 1179 $\pm$ 76\textsuperscript{ab} & 1178 $\pm$ 76\textsuperscript{ab} & 1160 $\pm$ 76\textsuperscript{a} & 1224 $\pm$ 76\textsuperscript{b} & 1157 $\pm$ 76\textsuperscript{a} \\
+Fungal richness & no. of OTUs & 0.002\,** & 364.4 $\pm$ 30.9\textsuperscript{a} & 371.6 $\pm$ 30.9\textsuperscript{ab} & 361.9 $\pm$ 30.9\textsuperscript{a} & 404.3 $\pm$ 30.9\textsuperscript{b} & 385.2 $\pm$ 30.9\textsuperscript{ab} \\
+Soil temperature & $^{\circ}$C & 0.006\,** & 12.6 $\pm$ 2.7\textsuperscript{a} & 13.4 $\pm$ 2.7\textsuperscript{ab} & 14.1 $\pm$ 2.7\textsuperscript{ab} & 13.7 $\pm$ 2.7\textsuperscript{ab} & 14.9 $\pm$ 2.7\textsuperscript{b} \\
+Soil moisture & m$^{3}$ m$^{-3}$ & 0.204\,ns & 0.3 $\pm$ 0.0\textsuperscript{a} & 0.29 $\pm$ 0.03\textsuperscript{a} & 0.29 $\pm$ 0.03\textsuperscript{a} & 0.31 $\pm$ 0.03\textsuperscript{a} & 0.31 $\pm$ 0.03\textsuperscript{a} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\noindent\includegraphics[width=\linewidth]{Figure_1.pdf}
+
+\emph{Figure 1: Time series of measured soil respiration (g CO\textsubscript{2} m\textsuperscript{-2} h\textsuperscript{-1}) in the three forests (France, Romania, Spain) under the five canopy disturbance (CD) and slash management treatments. Shaded grey background alternates between calendar seasons (light gray and very light gray) to aid temporal orientation. Lines show the treatment mean across plots and ribbons $\pm$ 1 standard error, with treatments distinguished by colour and line type: control (black, solid), CD50+slash (dark red, dashed), CD50$-$slash (light orange, dotted), CD100+slash (dark blue, dot-dash) and CD100$-$slash (light blue, long-dash)}
+
+
+
+
+\subsection{Correlates of the respiration rate}\label{impact-of-ecological-microbial-and-climatic-properties-on-soil-respiration}
+
+Figure 2 shows the relationship of the respiration rate with each predictor in three comparisons (Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}): all plots together, plots of the same forest, and plots of the same forest and treatment. It includes the ten climate, soil, enzyme and microbial predictors with the strongest relationship among plots of the same forest, and the three stand-structure predictors; Supplement 9 gives the cross-validated predictions.
+With all plots together, nothing is subtracted: all plots of the three forests are considered based on their measured values, so that differences among forests contribute to the relationship.
+Among plots of the same forest, the mean of each forest is subtracted from both the respiration rate and the predictor, so that each plot is described by how far it lies above or below the average of its own forest; the differences among forests are thereby removed, and only the differences among plots of the same forest can produce a relationship. 
+Among plots of the same forest and treatment, the mean of each forest $\times$ treatment group is subtracted in the same way from both variables, which removes the differences among treatments as well as among forests; a relationship that persists in this comparison therefore comes neither from the differences among forests nor from those among treatments, but from the differences among plots that share both.
+
+\paragraph{All plots together}
+With all plots together, 14 of the 25 predictors had a standardised slope with the respiration rate significant at \textit{P} $<$ 0.05. Soil temperature was the strongest (0.30, \textit{P} = 2$\times$10\textsuperscript{-8}). Tree density and mean DBH, analysed on the 72 plots with trees, were related to respiration (slopes over all plots $-$0.32 and +0.28, both \textit{P} $<$ 0.001), and so were four enzyme activities (acid phosphatase, chitinase, lipase and $\beta$-galactosidase: negative, \textit{P} $<$ 0.05).
+
+\paragraph{Among plots of the same forest}
+Among plots of the same forest, the standardised slope differed significantly from zero (\textit{P} $<$ 0.05) for 13 of the 25 predictors.
+The strongest were the microbial biomass measures (total, bacterial and fungal biomass), followed by the cosine term of the annual harmonic of the sampling date, actinobacteria biomass and the sine term (Figure 2). The fungi:bacteria ratio, bacterial richness, total N, soil temperature, SOC and $\beta$-glucosidase also had positive slopes, and fungal richness a negative one. Microbial biomass was measured at the same campaigns as respiration, so these relationships include the seasonal course the two share: respiration was higher in the campaigns with more microbial biomass. Some relationships seen over all plots together disappeared among plots of the same forest: those of tree density and mean DBH ($-$0.03 and +0.05, \textit{P} $\geq$ 0.55) and of the four enzyme activities (\textit{P} $\geq$ 0.29). Soil temperature was weaker among plots of the same forest, consistent with the French forest being both the coldest and the one that respired least (Section~\ref{effects-of-canopy-disturbance-treatments-on-soil-respiration-and-soil-properties}). Fungal biomass and the fungi:bacteria ratio showed the reverse: no significant slope over all plots together, a positive one among plots of the same forest. Soil moisture had no significant slope in any of the three comparisons (\textit{P} $\geq$ 0.12).
+
+\paragraph{Among plots of the same forest and treatment}
+Among plots of the same forest and treatment, 10 of the 25 predictors had a standardised slope with the respiration rate significant at \textit{P} $<$ 0.05: all those significant among plots of the same forest except bacterial richness, SOC and $\beta$-glucosidase (Figure 2).
+
+\paragraph{Cross-validation: predicting respiration in new plots and in a new forest}
+Together, the six predictors with the strongest relationship among plots of the same forest (Figure 3) explained 6\% of the variation of respiration in plots not used for fitting (cross-validation on plots), and no predictor, alone or together, predicted respiration in a forest left out of fitting (cross-validation on forests, R\textsuperscript{2} below zero for every predictor; Supplement 9).
+
+\noindent\includegraphics[width=\linewidth]{Figure_2.pdf}
+
+\emph{Figure 2: Standardised slope of soil respiration on each predictor in three comparisons: all plots together, plots of the same forest (forest means removed from both variables) and plots of the same forest and treatment (the mean of each forest $\times$ treatment group removed from both variables), each with a plot random intercept for the three sampling campaigns per plot. Top: the ten climate, soil, enzyme and microbial predictors with the strongest relationship among plots of the same forest, ordered by it (120 plots); bottom: the three stand-structure predictors (72 plots with trees; Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}). Bars left of zero are negative. Asterisks mark significance (* P $<$ 0.05, ** P $<$ 0.01, *** P $<$ 0.001).}
+
+
+
+\noindent\includegraphics[width=\linewidth]{Figure_3.pdf}
+
+\emph{Figure 3: Soil respiration against the six predictors with the strongest relationship among plots of the same forest (a to f; Figure 2). Colours indicate forest; symbols indicate treatment (see legend). Dashed line: fit over all plots together; coloured lines: fit in each forest separately. Panel titles give the standardised slope over all plots, among plots of the same forest (with its significance) and among plots of the same forest and treatment.}
+
+\subsection{Temperature sensitivity and its response to treatments}\label{temperature-sensitivity-of-respiration}
+
+\paragraph{Temperature sensitivity}
+Apparent temperature sensitivity ranged from 139 to 267 K among the 120 plots, whereas the forest means were close to each other (France 190 K, Romania 186 K, Spain 199 K).
+
+\paragraph{Treatment effects on E\textsubscript{0}}
+In Spain, E\textsubscript{0} was higher in the plots with slash removed (CD50$-$slash and CD100$-$slash together) than in those with slash retained (CD50+slash and CD100+slash together), by 32 K (95\% interval 3 to 63 K). In France it was higher by 20 K, although the 95\% interval included zero ($-$10 to 47 K; 91\% of the posterior above zero). In Romania, plots with and without slash did not differ. 
+There, clear-cut plots (CD100+slash and CD100$-$slash together) instead had a higher E\textsubscript{0} than thinned plots (CD50+slash and CD50$-$slash together), by 43 K (19 to 69 K); in France and Spain, the E\textsubscript{0} of clear-cut plots did not differ from that of thinned plots. Romania therefore differed from the other two forests in how E\textsubscript{0} responded to both slash removal and clear-cutting. 
+Averaged over the three forests, E\textsubscript{0} was significantly higher in CD100 than in CD50 plots, by 16 K (95\% interval 1 to 32 K). Without slash, E\textsubscript{0} was also 16 K higher than with it, but the difference was not significant (95\% interval $-$2 to 32 K; 96\% of the posterior above zero); in none of the forests did disturbed plots differ from the controls (Table 2, Figure 4). In Spain and France, the respiration rate at 15\,°C ($R_\mathrm{ref}$) was also lower where slash had been removed than where it had been retained, by 26\% and 20\% (\textit{P} $\leq$ 0.001); in Romania, plots with and without slash did not differ. Canopy disturbance and slash did not interact overall (\textit{P} = 0.65), although in Spain slash removal raised E\textsubscript{0} more after clear-cutting than after thinning.
+
+An additional fit restricted to the twelve months common to all three forests (October 2023 to September 2024; Supplement 11) kept the clear-cutting effect in Romania (+57 K) and the direction of the slash effect in France (+27 K), whereas in Spain, where this window lies two to three years after treatment, the slash effect was small (+8 K).
+
+\paragraph{Microbial changes and the slash effect on E\textsubscript{0}}
+In Spain and France, where slash had been removed, fungal biomass was lower (Section~\ref{effects-of-canopy-disturbance-treatments-on-soil-respiration-and-soil-properties}) and E\textsubscript{0} higher than where it had been retained. The path model (Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}; Supplement 16) tested whether the lower fungal biomass could account for the higher E\textsubscript{0}. In the model, the arrow from slash removal to fungal biomass was strong (31\% less fungal biomass where slash had been removed, \textit{P} $<$ 0.001), whereas the arrow from fungal biomass to E\textsubscript{0}, with forest, canopy disturbance and slash accounted for, could not be detected (\textit{P} = 0.78). Of the slash effect on E\textsubscript{0} of 17 K (estimated on the plot posterior medians), the part passing through fungal biomass was therefore close to zero (+0.5 K, 95\% interval $-$6.2 to 7.4 K), and even the upper end of its interval was less than half of the slash effect. The part not passing through fungal biomass was 16.9 K ($-$2.3 to 35.3 K, positive in 95\% of the posterior draws). The model with the fungi:bacteria ratio gave the same result (+0.7 K through the ratio, $-$4.0 to 5.9 K). As far as this model can detect, the lower fungal biomass therefore did not account for the slash effect on E\textsubscript{0}.
+
+\noindent\includegraphics[width=\linewidth]{Figure_4.pdf}
+
+\emph{Figure 4: Plot-level posterior medians of the temperature sensitivity parameter (E\textsubscript{0}) from the Bayesian process-based model, grouped by treatment, at different aggregation levels. Shading of treatment groups has been added to improve readability. Orange = France, green = Romania, blue = Spain. CD50 = 50\% canopy disturbance; CD100 = 100\% canopy disturbance; +slash = with slash; $-$slash = without slash. Letters in the upper left corner of each box indicate significant differences between groups of plot medians (one-way ANOVA with Tukey HSD post hoc test). Whiskers represent the furthest data points within 1.5 × IQR (interquartile range), while box edges represent quartile 1 and quartile 3. The treatment effects and their uncertainty are those estimated inside the model for each forest (Section \ref{temperature-sensitivity-of-respiration}, Table 2); the boxes show how the plot values are distributed.}
+
+\subsection{Correlates of the temperature sensitivity}\label{impact-of-ecological-and-microbial-properties-on-the-temperature-sensitivity-of-soil-respiration}
+
+Figure 5 shows the correlation of E\textsubscript{0} with each predictor in the same three comparisons as for the respiration rate (all plots together, plots of the same forest, and plots of the same forest and treatment; Section~\ref{impact-of-ecological-microbial-and-climatic-properties-on-soil-respiration}). It includes the ten soil, enzyme and microbial predictors with the strongest correlation among plots of the same forest, and the three stand-structure predictors; Table 5 gives, for the ten predictors of any category with the strongest correlation among plots of the same forest, the correlations and the share of each predictor's variance among forests, and Supplement 9 the cross-validated predictions.
+
+\paragraph{All plots together}
+With all plots together, the correlation with E\textsubscript{0} was significant at \textit{P} $<$ 0.05 for mean DBH ($r$ = $-$0.47) and tree density (+0.25), on the 72 plots with trees, and for soil pH (+0.24), the largest among the soil, enzyme and microbial predictors (Table 5, Figure 5).
+
+\paragraph{Among plots of the same forest}
+Among plots of the same forest, mean DBH and tree density, on the 72 plots with trees, were unrelated to E\textsubscript{0} (Figure 5), and so was the mean soil temperature of a plot, whereas plots with wetter soils had slightly higher E\textsubscript{0} (Supplement 8). Three of the 25 predictors had a significant correlation, all negative: the fungi:bacteria ratio, fungal biomass and total N (Table 5, Figure 6). The fungal relationships were clearest in Spain (fungi:bacteria ratio $-$0.53, fungal biomass $-$0.47, both \textit{P} $\leq$ 0.003), whereas in Romania the fungi:bacteria ratio was unrelated to E\textsubscript{0} ($-$0.02).
+
+\paragraph{Among plots of the same forest and treatment}
+Among plots of the same forest and treatment, none of the three remained significant (fungi:bacteria ratio $r$ = $-$0.14, \textit{P} = 0.13; fungal biomass $-$0.04; total N $-$0.01; Table 5). The correlations among plots of the same forest therefore reflect the difference between plots with and without slash: in Spain and France, plots where slash had been removed had less fungal biomass (by 48\% and 24\%) and a higher E\textsubscript{0} (by 32 K in Spain and, less certainly, 20 K in France) than plots where it had been retained (Section~\ref{temperature-sensitivity-of-respiration}). Consistently, the relationship among plots of the same forest was absent at the first sampling, taken when the treatments were applied (two months later in Dumbravita; fungi:bacteria ratio $r$ = $-$0.01), and present at the second ($-$0.21, \textit{P} = 0.02) and third sampling ($-$0.27, \textit{P} = 0.003; Supplement 7).
+
+\paragraph{Cross-validation: predicting E\textsubscript{0} in new plots and in a new forest}
+
+Together, the six predictors with the strongest correlation among plots of the same forest did not predict E\textsubscript{0} in plots not used for fitting (cross-validation on plots, $R^2$ = $-$0.13; Supplement 9). No predictor, alone or combined, predicted E\textsubscript{0} in a forest left out of calibration: in the cross-validation on forests the best, soil pH, explained just 3\% of the variation of E\textsubscript{0} in the withheld forest, every other predictor less than 1\% (most did worse than the overall mean), and all soil, enzyme and microbial predictors together did much worse ($R^2$ = $-$6.4; Supplement 9).
+
+\noindent\includegraphics[width=\linewidth]{Figure_5.pdf}
+
+\emph{Figure 5: Correlation of each predictor with the apparent temperature sensitivity of soil respiration (E\textsubscript{0}) in three comparisons, for the ten soil, enzyme and microbial predictors with the strongest correlation among plots of the same forest, ordered by it, and, below, the three stand-structure predictors (72 plots with trees; Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}). Correlations are signed: bars left of zero are negative. For each predictor the bars give the Pearson correlation over all plots together, among plots of the same forest (forest means removed from both variables) and among plots of the same forest and treatment (the mean of each forest $\times$ treatment group removed from both variables). Asterisks mark significance (* P $<$ 0.05, ** P $<$ 0.01, *** P $<$ 0.001).}
+
+\noindent\includegraphics[width=\linewidth]{Figure_6.pdf}
+
+\emph{Figure 6: Apparent temperature sensitivity (E\textsubscript{0}, K) against the six predictors with the smallest \textit{P} among plots of the same forest (120 plots). Colours indicate forest and symbols indicate treatment. The black dashed line is the linear fit over all plots together; coloured lines are the linear fits in each forest separately. Each panel title gives $r$ over all plots, among plots of the same forest, and among plots of the same forest and treatment.}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Correlation of each predictor with plot-level temperature sensitivity (E$_0$) in three comparisons, for the ten predictors with the strongest correlation among plots of the same forest. $n$: plots; stand-structure predictors on the 72 plots with trees (Section \ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}), all others on 120. Share among forests: fraction of the predictor's variance that lies among the three forests (intraclass correlation of a random-intercept model). All plots: Pearson $r$ over all plots together. Same forest: forest means removed from both variables. Same forest and treatment: the mean of each forest $\times$ treatment group removed from both variables, so that each plot is compared only with the plots of the same treatment in the same forest. * \textit{P} $<$ 0.05, ** $<$ 0.01, *** $<$ 0.001.}
+\label{tab:scale-decomposition}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Predictor & Category & $n$ & Share among forests & $r$ all plots & $r$ same forest & $r$ same forest and treatment \\
+\midrule
+Fungi:bacteria ratio & Microbial community & 120 & 0.79 & $-0.05$ & $-0.25$** & $-0.14$ \\
+Fungal biomass & Microbial community & 120 & 0.73 & $-0.10$ & $-0.24$** & $-0.04$ \\
+Total N & Edaphic condition & 120 & 0.80 & $+0.07$ & $-0.18$* & $-0.01$ \\
+SOC & Edaphic condition & 120 & 0.61 & $+0.04$ & $-0.17$ & $-0.07$ \\
+Total biomass & Microbial community & 120 & 0.56 & $-0.12$ & $-0.17$ & $+0.08$ \\
+Lipase & Enzymes & 120 & 0.57 & $-0.15$ & $-0.15$ & $+0.02$ \\
+Bacterial biomass & Microbial community & 120 & 0.42 & $-0.10$ & $-0.13$ & $+0.09$ \\
+Actinobacteria biomass & Microbial community & 120 & 0.28 & $-0.15$ & $-0.08$ & $+0.16$ \\
+Basal area & Stand structure & 72 & 0.04 & $+0.06$ & $+0.11$ & $+0.03$ \\
+Soil pH & Edaphic condition & 120 & 0.85 & $+0.24$** & $+0.11$ & $-0.01$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Discussion}\label{discussion}
+
+\subsection{Temperature sensitivity varied with management, differently in each forest}\label{sensitivity-varied-with-management}
+
+\paragraph{Most of the variation depends on how each forest responded to management}
+Research question 1 asked whether canopy disturbance and slash management affect soil respiration rates and temperature sensitivity. Management changed the temperature sensitivity, differently among the forests, while the respiration rates measured in the field differed little among the five treatments (Table 3, Section~\ref{temperature-sensitivity-of-respiration}). The plot values, a Q\textsubscript{10} of 1.38 to 1.85 over 15--25\,°C (Supplement 10), fall within the range reported by other studies \citep[e.g.][]{haaf2021} and span the fixed values commonly assumed in models (1.5 in the Community Land Model, \citealp{foereid2014}; 2.0 in CASA, \citealp{potter1993}).
+
+Whether the temperature sensitivity varies among ecosystems is debated. Across 60 flux sites, the Q\textsubscript{10} of ecosystem respiration converged to about 1.4 once the confounding effects of covarying drivers were minimised \citep{mahecha2010}, whereas the apparent Q\textsubscript{10} varies among sites and years \citep{niu2021,niu2024}. For soil respiration, Q\textsubscript{10} varies with climate, soil and land use, in incubations \citep{meyer2018,wang2019} and in field experiments \citep{hacopian2026}. Our E\textsubscript{0} is an apparent sensitivity of total soil respiration in the field, where substrate supply and root activity also change with temperature, although the date effects remove the drivers shared by all plots of a forest on a given date. It varied little among the three forests, despite their different climates, and more among plots of the same forest, where management changed it. The apparent temperature sensitivity was therefore variable at a smaller scale than the comparisons among ecosystems consider.
+
+\paragraph{Romania is the exception that highlights the role of local ecology}
+In Romania, slash removal changed neither E\textsubscript{0}, nor fungal biomass, nor the respiration rate at 15\,°C, whereas clear-cutting raised E\textsubscript{0} (Section~\ref{temperature-sensitivity-of-respiration}). There, the loss of litter and root inputs after clear-cutting may have mattered more than the slash, and microbial growth may be limited more by soil C and climate than by the substrate that slash supplies: the Romanian forest has the lowest SOC and the coldest, driest climate of the three (Table 1, Supplement 2). With three forests, these characteristics cannot be separated from the other differences among them, such as the time since treatment (Table 1; Supplement 15 gives the slash effect in Gamiz year by year). The temperature sensitivity therefore behaved as an ecological property of each forest: the conditions in which the forests differ, measured or not, decided which disturbance changed it, but which of them are responsible could not be identified.
+
+\subsection{Effects of canopy disturbance and slash on the soil}\label{canopy-disturbance-treatments-effects-on-soil-ecological-properties}
+
+Research question 2 asked to what extent retaining slash after clear-cutting offsets the effects of the clear-cut on the soil. It did so in part. Compared with the control, CD100$-$slash had less microbial biomass, total N and activity of three enzymes and a higher soil pH and temperature, whereas CD100+slash did not differ from the control in any of these properties (Tables 3 and 4). After thinning, neither CD50+slash nor CD50$-$slash differed from the control in soil respiration or in any of the soil, microbial and microclimate properties (Tables 3 and 4), so at that intensity there was no loss for slash retention to compensate.
+
+Two mechanisms may have acted together. Removing slash reduces the input of undecomposed litter, and cutting stops the transfer of photosynthates to the roots \citep{hogberg2001}, which causes a collapse of the rhizosphere and restructures the fungal community, mycorrhizal fungi being the first to decline \citep{kyaschenko2017,garrastatxu2024}. Slash removal was associated with lower fungal and bacterial biomass alike, clear-cutting with lower fungal biomass and enzyme activities but not bacterial biomass, independently of each other (Supplement 6). After thinning, retaining slash also raised the fungal share of the community (CD50+slash against CD50$-$slash, Table 4), consistent with fungi dominating the early decomposition of woody material \citep{hu2017}. CD100$-$slash, the only treatment that combines slash removal and clear-cutting, is also the only one that differed from the control, while fungal biomass and the fungi:bacteria ratio (hereafter fungal abundance) in CD100+slash were close to those of the controls (Table 4). Retained slash may also buffer soil temperature and supply substrate to soil organisms, at least through leaching \citep{perezizquierdo2025}, partly replacing the leaf litter that clear-cut plots no longer receive; soil temperature and microbial biomass, which differed from the control in CD100$-$slash but not in CD100+slash, are consistent with both. Whether the fungal biomass lost after clear-cutting was mainly mycorrhizal cannot be assessed from total biomass measurements.
+
+About two years after treatment, the enzyme activities and fungal abundance of CD100+slash lay between those of the control and CD100$-$slash in the means over the three forests, although not significantly different from either (Tables 3 and 4), consistent with the slow recovery of C-cycle functions reported after harvest \citep{moore2013,bowd2019}. Removing slash lowered soil respiration by 13\% compared with retaining it (Supplement 6); the total flux does not show whether the extra respiration with slash came from the decomposition of the slash itself or from the priming of native soil organic matter by that fresh input \citep{kuzyakov2010}. The microbial response to slash also depended on the forest: fungal biomass was lower without slash in Spain and France but not in Romania, so that in Spain, and less certainly in France, E\textsubscript{0} and fungal abundance differed in opposite directions between plots with and without slash (Section~\ref{scale-reconciliation}).
+
+\subsection{Rate and temperature sensitivity had different correlates, and neither was predictable in an independent forest}\label{environmental-effects-on-soil-respiration-rates-and-modeled-temperature-sensitivity-of-soil-respiration}
+
+\paragraph{Respiration rates followed season, temperature and microbial biomass}
+Among plots of the same forest, respiration was higher in the campaigns with more microbial biomass; because both were measured at the same three campaigns, the relationship cannot be separated from their shared seasonal course. Soil temperature, a primary driver of respiration globally \citep{yao2021}, was the strongest predictor over all plots together but weaker among plots of the same forest. This does not necessarily mean that temperature matters less among plots of the same forest: the three sampling campaigns of each plot, all between April and October, cover only a small part of its annual temperature range, whereas the model of step 3 uses the full monthly record. Stand productivity is also widely recognised as a predictor of soil respiration \citep[e.g.][]{raich1992,subke2006,bondlamberty2010,huang2020,dias2010}. In our data, tree density and mean DBH were related to respiration over all plots together but not among plots of the same forest (Figure 2). Both mainly separate the three forests: the Romanian forest has sparse, large trees, the French one dense, small trees. Basal area, the closer proxy of stand productivity, was unrelated to respiration in every comparison. The relationships of stand structure with respiration therefore appear to reflect the differences among the forests, not an effect of productivity. The positive association with soil N is consistent with N regulation of litter inputs \citep{liu2010}.
+
+\paragraph{Temperature sensitivity had different correlates}
+The respiration rate and its temperature sensitivity had different correlates: among plots of the same forest, total, bacterial and fungal biomass were related positively to the rate (Figure 2), whereas E\textsubscript{0} was related only to fungal abundance, and negatively (Figure 5). Rates integrate many fluctuating drivers, whereas the sensitivity is a relative property tied more closely to substrate quality and reaction kinetics \citep{davidson2006}, so different correlates are expected. Research question 3 asked whether microbial data can improve predictions of soil respiration rates and of their temperature sensitivity. No relationship calibrated on two forests predicted either the rate or E\textsubscript{0} in the third (Supplement 9), for two reasons. First, the local ecology of each forest matters: the treatments acted differently in each forest (Section~\ref{sensitivity-varied-with-management}). Second, three forests are too few: their mean E\textsubscript{0} differed little, and its absolute level, which a cross-forest prediction targets, depended on the model and the prior, unlike the differences between treatments (Supplement 11). Establishing predictive relations would require a network of more forests, although more forests alone may not suffice: even in the same forests, the predictors together did not predict E\textsubscript{0} in plots not used for fitting (Supplement 9).
+
+\paragraph{With three forests, no correlate of temperature sensitivity could be detected among them}
+Among the three forests, no relationship between E\textsubscript{0} and any microbial property could be detected, in either direction. With all plots together, the correlations were weak (Table 5) and their sign depended on how the model separated the seasonal cycle from temperature (Section~\ref{parameter-estimation-challenges}). The forests differ in many characteristics at once (stand structure, microbial biomass and composition, soil C, pH, stand age, mean annual temperature), so a difference among them cannot be attributed to any one of these. Mean DBH, for example, had the strongest correlation with E\textsubscript{0} over all plots among the stand variables, but it varies almost only among the forests and was unrelated to E\textsubscript{0} among plots of the same forest (Table 5, Figure 5). In the same way, a difference in community composition and a thermal adaptation of the community would leave the same signature in E\textsubscript{0}. Other studies give mixed answers: Q\textsubscript{10} rose with the fungi:bacteria ratio in a reciprocal transplant across a 5000~km transect that separated community from soil effects \citep{pei2024}; others report positive associations with fungal abundance or the fungi:bacteria ratio \citep{du2024,qian2016}, an influence of the fungal community \citep{curiel2011}, or no change with a shift in community composition \citep{moinet2021}. Our forest means are in the order the positive relationships would predict, Romania having both the lowest E\textsubscript{0} and the lowest fungi:bacteria ratio, but with three forests this rests on two comparisons, with differences small against their uncertainty. Our data therefore neither confirm nor contradict these studies: detecting such an association would need more forests.
+
+\subsection{Substrate supply, microbial community, or both?}\label{scale-reconciliation}
+
+\paragraph{In the same forest, E\textsubscript{0} and fungal abundance changed together with slash}
+The higher E\textsubscript{0} where fungal abundance was lower, among plots of the same forest (Table 5), could come mainly from slash, because removing slash raised E\textsubscript{0} and lowered fungal abundance in the same plots (Section~\ref{impact-of-ecological-and-microbial-properties-on-the-temperature-sensitivity-of-soil-respiration}), so on its own it cannot show whether the fungal change contributed to the change in E\textsubscript{0}. 
+The path model attempted to separate the two, but a part of the slash effect on E\textsubscript{0} passing through fungal biomass could not be detected (Section~\ref{temperature-sensitivity-of-respiration}, Supplement 16). Such a model, however, could detect only a strong influence, because the plot E\textsubscript{0} is uncertain, the microbes were sampled at three dates, and their differences between plots persisted only in part across campaigns (Supplement 7): a smaller part passing through fungal biomass, up to about 7 of the 17 K, cannot be excluded. 
+Of the microbial properties we measured, only fungal biomass and the fungi:bacteria ratio were related to E\textsubscript{0} among plots of the same forest (Table 5), and the path model gave the same result for both; a property of the community not analysed here could still matter.
+Whether slash acted on E\textsubscript{0} through the substrate, through the fungal community, or both therefore remains open.
+
+\paragraph{Both mechanisms could depend on the slash}
+The experiment manipulated slash, not the microbes or the substrate separately, and slash removal seems to have influenced both. 
+Substrate supply is one possible mechanism: retaining slash adds labile C (probably quickly here, since the slash was chipped, Section~\ref{study-sites}), and in incubation and modelling studies labile C lowers the temperature sensitivity of decomposition \citep{bosatta1999,davidson2006,conant2011,moyano2013,rinnegarmston2019,lefevre2014}. The slash would act through this input, not necessarily modifying the SOC content at the time scale considered (Table 3). The fungal community is the other possible mechanism: in Spain and France fungal abundance changed with slash, whereas the soil chemistry changed little (Tables 3 and 4), and fungi both respond to the substrate they decompose and transform it, so a community effect could also act through the substrate. The community could also adjust its physiology without changing its composition, as the thermal adaptation hypothesis proposes \citep{bradford2013,karhu2014}, a response that may itself depend on the substrate supply, for instance through carbon-use efficiency. These mechanisms are not exclusive, and the design cannot separate them. Neither can it exclude that the higher E\textsubscript{0} without slash reflects a larger share of root respiration or a more seasonal supply of substrate, rather than a steeper response to temperature (Section~\ref{parameter-estimation-challenges}). 
+Romania's response does not contradict either candidate: clear-cutting also reduces the supply of labile C from litter and roots and restructures the fungal community. Separating them would need manipulations of the community at constant substrate, or of the substrate at constant community, which are feasible in controlled experiments, but at the cost of losing the broad ecological context in which these controls interact.
+
+\paragraph{Enzyme activities were even weaker correlates than fungal abundance}
+Correlations of E\textsubscript{0} with enzymatic activities, in theory directly representing soil functions, were weaker than with fungal biomass and the fungi:bacteria ratio. Unlike fungal abundance, the enzyme activities did not differ between plots with and without slash (Supplement 6), possibly because of functional redundancy: an enzyme assay measures the combined potential activity of one functional enzyme class, whatever the enzyme variants and taxa producing it, whereas soil processes run through interconnected metabolic networks with extensive functional redundancy \citep{encinasvalero2024}. Taxonomic composition can vary widely while functional gene profiles remain comparatively stable \citep{chen2022a,louca2018}, and community resilience often maintains function through changes in composition \citep{shade2012,shade2023}. In forest topsoil, each family of carbohydrate-active enzymes, the class behind six of our eight assays, is transcribed simultaneously by many taxa \citep{zifcakova2017}. A single enzyme activity therefore represents overall soil functioning poorly \citep{margenot2023} and can be decoupled from the community \citep{purahong2014}. The assays also measured potential activity at one temperature on freeze-dried soil, not the in situ temperature dependence of the enzymes, which would relate more directly to E\textsubscript{0}.
+
+\subsection{Study limitations}\label{study-limitations}\label{parameter-estimation-challenges}
+
+Given that we measured total soil respiration in the field, the estimated E\textsubscript{0} represents the apparent temperature sensitivity of total soil respiration over seasonal cycles, not the temperature sensitivity of the decomposition of the substrate itself \citep{davidson2006}. Because roots and microbes were not measured separately, E\textsubscript{0} combines the sensitivity of both, and any of its correlates may act through either. One E\textsubscript{0} per plot matches the level at which the treatments were applied; variation among the collars of a plot or between periods of the record is not resolved by the model and enters each plot estimate as uncertainty.
+On top of that, the model treats moisture only as a rate modifier, so any effect of moisture on the sensitivity \citep{li2026} would be absorbed into E\textsubscript{0}. 
+The model also treats temperature as a multiplier of the respiration rate, independent of the microbial biomass. This assumption is more plausible over seasonal cycles, where microbial biomass has time to adjust to its substrate, than after an experimental warming step \citep{capek2019}, so our values are not directly comparable with sensitivities from warming experiments. 
+
+The higher E\textsubscript{0} where slash had been removed compared to where it had been retained, and in clear-cut than in thinned plots in Romania, has two other possible readings besides a steeper response of decomposition to temperature (Section~\ref{scale-reconciliation}). The supply of substrate may be more seasonal in those plots, which would also fit their larger seasonal amplitude of respiration at the same amplitude of temperature (Supplement 14). Or root respiration, typically more temperature-sensitive than heterotrophic respiration \citep{boone1998} and integrated with it in our measurements \citep{bondlamberty2004,curiel2005}, may make up a larger share of the flux, since slash removal after thinning reduces the substrate of heterotrophs but leaves the roots in place.  This root reading, however, does not fit clear-cutting, which removes far more root respiration than thinning and should therefore lower E\textsubscript{0} in CD100 compared with CD50 plots, whereas E\textsubscript{0} was similar or higher in CD100 plots in all three forests.
+The seasonal reading was tested by fitting the same Bayesian model but giving each plot its own annual harmonic, instead of the date effects shared by all plots of a forest (Section~\ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}). In this fit the treatment differences in E\textsubscript{0} disappeared, but only because the temperature response became implausibly weak (Q\textsubscript{10} about 1.15 to 1.3; Supplement 11, test A). Neither alternative therefore fits the data well, and a steeper response to temperature remains the simplest explanation.
+
+Because E\textsubscript{0} is estimated mainly from the small temperature differences among plots measured on the same day, the data say little about the level of E\textsubscript{0} shared by all plots of a forest, and this baseline is partly informed by its prior (Section~\ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}). To test how much our results were sensitive to this, the model was fitted twice more, with the prior centred on 200 K and on 450 K instead of 308.56 K. 
+The absolute level of E\textsubscript{0} differed between these two fits by 35 to 42 K, the differences between treatments by less than 2 K (Supplement 11, test B), so the treatment effects depend little on the prior (whereas the absolute level of E\textsubscript{0} does). 
+Changing the model formulation, among the alternatives we tested, likewise moved the differences between plots of the same forest little and the differences among forests much more: among plots of the same forest, the correlation of E\textsubscript{0} with the fungi:bacteria ratio stayed between $-$0.18 and $-$0.30 and the slash effect between 14 and 16 K, whereas over all plots, where the forest means dominate, the correlation ranged from $-$0.05 to $+$0.46 (Supplement 11, except test A).
+Comparisons among forests in this study, which rest on the absolute level of E\textsubscript{0}, therefore depend on the prior and on the model formulation, whereas comparisons between treatments in the same forest are robust to both.
+
+
+\section{Conclusions}\label{conclusions}
+
+The apparent temperature sensitivity of soil respiration (E\textsubscript{0}) was not constant. It varied among plots (although over a range that spans the fixed values commonly assumed in soil C models), while the three forests had similar means. Most of the variation seemed caused by management, but the treatment that changed E\textsubscript{0} differed among the forests (slash removal in Spain and, less certainly, in France; clear-cutting in Romania), so it was the local ecology of each forest that seemed to determine which disturbance mattered.
+
+Management affected soil chemical, microbial and microclimatic properties more than it affected respiration rates. The largest changes came from clear-cutting with slash removed, and retaining slash after clear-cutting partly offset them. Respiration rates differed little among treatments and followed soil temperature and the seasonal course of microbial biomass, whereas the temperature sensitivity followed neither.
+
+Where slash removal raised E\textsubscript{0}, it also lowered fungal abundance (fungal biomass and the fungi:bacteria ratio). This makes the fungal community a possible control mechanism alongside a reduced supply of substrate, but whether the community contributed could not be determined since the community and the substrate supply both changed with the treatment. Among plots of the same treatment in the same forest, fungal abundance and E\textsubscript{0} were not correlated, and three forests were too few to test a relationship among them, also because E\textsubscript{0} responded to management differently in each forest.
+
+Temperature sensitivity was thus variable, but not yet predictable: none of the properties we measured, from the microbial community to soil chemistry and stand structure, predicted E\textsubscript{0} in a forest left out of calibration. Local ecology mattered, but in a way that no measured property captured, possibly through properties we did not measure.
+For soil C cycling models, this means that a single temperature sensitivity could miss the changes that management causes in a forest. Predicting how management affects the temperature sensitivity will require identifying its ecological controls, which may act through interactions among properties rather than through any single one.
+Until then, the sensitivity has to be estimated locally when feasible, or the uncertainty of assuming it constant has to be acknowledged. The temperature sensitivity behaved as an ecological property of the local system, not as a fixed parameter.
+
+\section*{CRediT authorship contribution statement}\label{credit}
+
+\textbf{Lorenzo Menichetti:} Conceptualization, Methodology, Software, Formal analysis, Writing -- original draft, Writing -- review \& editing, Visualization.
+\textbf{Leticia P\'erez-Izquierdo:} Conceptualization, Investigation, Data curation, Writing -- original draft, Writing -- review \& editing.
+\textbf{Tijana Martinovic:} Investigation, Formal analysis, Writing -- review \& editing.
+\textbf{Stefano Manzoni:} Methodology, Writing -- review \& editing.
+\textbf{Elisa Bruni:} Methodology, Writing -- review \& editing.
+\textbf{Ion Catalin Petritan:} Investigation, Resources, Writing -- review \& editing.
+\textbf{Charlotte Biryol:} Investigation, Writing -- review \& editing.
+\textbf{Sol\`ene Brasseur:} Investigation, Writing -- review \& editing.
+\textbf{Raisa M\"akip\"a\"a:} Funding acquisition, Project administration, Writing -- review \& editing.
+\textbf{Aleksi Lehtonen:} Project administration, Writing -- review \& editing.
+\textbf{Mathieu Santonja:} Investigation, Resources, Writing -- review \& editing.
+\textbf{Petr Baldrian:} Methodology, Resources, Writing -- review \& editing.
+\textbf{Jorge Curiel Yuste:} Conceptualization, Investigation, Resources, Supervision, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}\label{competing}
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}\label{funding}
+
+This work was supported by the European Union's Horizon 2020 research and innovation programme [grant number 101000289, HoliSoils] and by the Research Council of Finland through the UNITE Flagship [decision number 359174]. The funders had no involvement in the study design, in the collection, analysis and interpretation of data, in the writing of the report, or in the decision to submit the article for publication.
+
+\section*{Data availability}\label{data}
+
+Soil respiration, soil temperature and soil moisture data are available on Zenodo (\url{https://doi.org/10.5281/zenodo.17519671}), deposited within the HoliSoils project (EU Horizon 2020, grant 101000289). Soil chemistry, microbial biomass (PLFA) and potential enzyme activity data for each sample are available on Zenodo (\url{https://doi.org/10.5281/zenodo.20526386}), and the raw sequencing data in the NCBI Sequence Read Archive under BioProject accession PRJNA1321940. The Stan model and the analysis code that produce every table and figure will be made publicly available upon acceptance.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}\label{genai}
+
+During the preparation of this work the authors used Claude (Anthropic) to assist with revising the text, refactoring, debugging and extending the analysis code, formatting the LaTeX source, and checking the consistency of the reported statistics with the analysis outputs. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\section*{Acknowledgements}\label{acknowledgement}
+
+The study has been done with affiliation to the UNITE Flagship funded by the Research Council of Finland (decision no 359174).
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\section{Supplements}\label{supplements}
+
+\begin{figure}
+\centering
+\noindent\includegraphics[width=\linewidth,keepaspectratio]{image7.png}
+\caption*{Supplement 1: Pictures of the three study forests in Spain (Gamiz), France (St. Christol d'Albion), and Romania (Dumbravita), (b) common experimental design and (c) monitoring plot delimited by a transect of 2 m length.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 2: Forest effects for all variables considered. Values are estimated marginal means ± SE with compact letter display. Forest means were estimated from a linear model controlling for treatment effect. Different letters indicate significant differences among forests (Šidák correction, P \textless{} 0.05). Stand structural descriptors: tree density (number of trees ha\textsuperscript{-1}), basal area (m\textsuperscript{2} ha\textsuperscript{-1}), mean diameter at breast height (Mean\_DBH, cm). Soil properties: soil organic carbon (SOC, \%), total nitrogen (Ntot, \%), pH. Enzyme activities (nmol min\textsuperscript{-1} g\textsuperscript{-1}): β-glucosidase, acid phosphatase , β-xylosidase, chitinase, cellobiohydrolase, β-galactosidase, α-glucosidase, lipase. Microbial biomass (µg PLFA g\textsuperscript{-1} soil): fungi, bacteria, actinobacteria, total microbial biomass, fungi:bacteria ratio. Microbial richness: bacterial richness, fungal richness. Environmental variables: soil temperature (°C), soil moisture (volumetric water content) Forest columns are ordered France, Romania, Spain to match the figures.}
+\label{tab:supp-site}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.68\textheight}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Variable & France & Romania & Spain & Significance \\
+\midrule
+Soil respiration & 0.42 $\pm$ 0.03\textsuperscript{a} & 0.7 $\pm$ 0.0\textsuperscript{c} & 0.57 $\pm$ 0.03\textsuperscript{b} & *** \\
+Tree density & 1472 $\pm$ 36\textsuperscript{c} & 126.3 $\pm$ 35.7\textsuperscript{a} & 623.2 $\pm$ 35.7\textsuperscript{b} & *** \\
+Basal area & 26.8 $\pm$ 0.7\textsuperscript{b} & 24.4 $\pm$ 0.7\textsuperscript{a} & 22.2 $\pm$ 0.7\textsuperscript{a} & *** \\
+Mean DBH & 14.2 $\pm$ 0.3\textsuperscript{a} & 50.1 $\pm$ 0.3\textsuperscript{c} & 19.5 $\pm$ 0.3\textsuperscript{b} & *** \\
+SOC & 5.01 $\pm$ 0.15\textsuperscript{b} & 3.28 $\pm$ 0.15\textsuperscript{a} & 6.3 $\pm$ 0.1\textsuperscript{c} & *** \\
+Total N & 0.2 $\pm$ 0.0\textsuperscript{a} & 0.22 $\pm$ 0.01\textsuperscript{b} & 0.4 $\pm$ 0.0\textsuperscript{c} & *** \\
+pH & 5.46 $\pm$ 0.03\textsuperscript{b} & 5.18 $\pm$ 0.03\textsuperscript{a} & 6.48 $\pm$ 0.03\textsuperscript{c} & *** \\
+$\beta$-glucosidase & 10211 $\pm$ 424\textsuperscript{b} & 3619 $\pm$ 424\textsuperscript{a} & 4051 $\pm$ 424\textsuperscript{a} & *** \\
+Acid phosphatase & 33012 $\pm$ 1076\textsuperscript{b} & 15937 $\pm$ 1076\textsuperscript{a} & 12357 $\pm$ 1076\textsuperscript{a} & *** \\
+$\beta$-xylosidase & 2364 $\pm$ 101\textsuperscript{b} & 2542 $\pm$ 101\textsuperscript{b} & 545.2 $\pm$ 101.3\textsuperscript{a} & *** \\
+Chitinase & 3058 $\pm$ 119\textsuperscript{b} & 768.8 $\pm$ 118.7\textsuperscript{a} & 921.4 $\pm$ 118.7\textsuperscript{a} & *** \\
+Cellobiohydrolase & 2678 $\pm$ 145\textsuperscript{b} & 788.6 $\pm$ 144.9\textsuperscript{a} & 735.1 $\pm$ 144.9\textsuperscript{a} & *** \\
+$\beta$-galactosidase & 2201 $\pm$ 117\textsuperscript{c} & 1216 $\pm$ 117\textsuperscript{b} & 535.5 $\pm$ 117.2\textsuperscript{a} & *** \\
+$\alpha$-glucosidase & 1456 $\pm$ 59\textsuperscript{c} & 564.3 $\pm$ 58.6\textsuperscript{b} & 267.9 $\pm$ 58.6\textsuperscript{a} & *** \\
+Lipase & 93274 $\pm$ 2944\textsuperscript{b} & 54718 $\pm$ 2944\textsuperscript{a} & 49505 $\pm$ 2944\textsuperscript{a} & *** \\
+Fungal biomass & 1.8 $\pm$ 0.1\textsuperscript{c} & 0.28 $\pm$ 0.07\textsuperscript{a} & 0.92 $\pm$ 0.07\textsuperscript{b} & *** \\
+Bacterial biomass & 12.8 $\pm$ 0.4\textsuperscript{b} & 8.78 $\pm$ 0.37\textsuperscript{a} & 9.63 $\pm$ 0.37\textsuperscript{a} & *** \\
+Actinobacteria biomass & 1.51 $\pm$ 0.04\textsuperscript{c} & 1.36 $\pm$ 0.04\textsuperscript{b} & 1.11 $\pm$ 0.04\textsuperscript{a} & *** \\
+Total biomass & 21.8 $\pm$ 0.6\textsuperscript{b} & 13.4 $\pm$ 0.6\textsuperscript{a} & 15 $\pm$ 1\textsuperscript{a} & *** \\
+Fungi:bacteria ratio & 0.14 $\pm$ 0.00\textsuperscript{c} & 0.03 $\pm$ 0.00\textsuperscript{a} & 0.09 $\pm$ 0.00\textsuperscript{b} & *** \\
+Bacterial richness & 1198 $\pm$ 11\textsuperscript{b} & 1041 $\pm$ 11\textsuperscript{a} & 1299 $\pm$ 11\textsuperscript{c} & *** \\
+Fungal richness & 382.8 $\pm$ 6.6\textsuperscript{b} & 323.1 $\pm$ 6.6\textsuperscript{a} & 426.4 $\pm$ 6.6\textsuperscript{c} & *** \\
+Soil temperature & 8.4 $\pm$ 0.3\textsuperscript{a} & 16.5 $\pm$ 0.3\textsuperscript{b} & 16.2 $\pm$ 0.3\textsuperscript{b} & *** \\
+Soil moisture & 0.37 $\pm$ 0.01\textsuperscript{b} & 0.27 $\pm$ 0.01\textsuperscript{a} & 0.27 $\pm$ 0.01\textsuperscript{a} & *** \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 3: Forest $\times$ treatment means, France. Forest × treatment combinations for all variables considered. Values are means ± SE\^{}letters comparing all combinations (ANOVA). Different letters indicate significant differences (P \textless{} 0.05). Values are estimated marginal means ± standard errors. Each forest×treatment combination was treated as a separate group in one-way ANOVA models. Compact letter displays (superscript letters) indicate significant differences among all forest×treatment combinations based on pairwise comparisons of estimated marginal means with Šidák-adjusted $P$-values; combinations sharing the same letter are not significantly different (α = 0.05). P-values test the overall effect of forest×treatment grouping. Significance levels: *** P \textless{} 0.001, ** P \textless{} 0.01, * P \textless{} 0.05, ns = not significant. Missing values indicate treatment×forest combinations that were not sampled. Stand structural descriptors: tree density (number of trees ha\textsuperscript{-1}), basal area (m\textsuperscript{2} ha\textsuperscript{-1}), mean diameter at breast height (Mean\_DBH, cm). Soil properties: soil organic carbon (SOC, \%), total nitrogen (Ntot, \%), pH. Enzyme activities (nmol min\textsuperscript{-1} g\textsuperscript{-1}): β-glucosidase, acid phosphatase , β-xylosidase, chitinase, cellobiohydrolase, β-galactosidase, α-glucosidase, lipase. Microbial biomass (µg PLFA g\textsuperscript{-1} soil): fungi, bacteria, actinobacteria, total microbial biomass, fungi:bacteria ratio. Microbial richness: bacterial richness, fungal richness. Environmental variables: soil temperature (°C), soil moisture (volumetric water content) Treatment labels: CD50$\pm$ and CD100$\pm$ denote 50\% and 100\% canopy disturbance with ($+$) and without ($-$) slash retention. Dashes mark combinations that were not sampled or where the variable is undefined.}
+\label{tab:supp-st-france}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.55\textheight}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variable & Control & CD50+ & CD50$-$ & CD100+ & CD100$-$ \\
+\midrule
+Soil respiration & 0.37 $\pm$ 0.06\textsuperscript{a} & 0.4 $\pm$ 0.1\textsuperscript{ab} & 0.38 $\pm$ 0.06\textsuperscript{a} & 0.54 $\pm$ 0.06\textsuperscript{abc} & 0.4 $\pm$ 0.1\textsuperscript{ab} \\
+Tree density & 2240 $\pm$ 41\textsuperscript{e} & 1233 $\pm$ 41\textsuperscript{d} & 944.4 $\pm$ 41.3\textsuperscript{c} & --- & --- \\
+Basal area & 41.7 $\pm$ 0.9\textsuperscript{d} & 21.1 $\pm$ 0.9\textsuperscript{ab} & 17.7 $\pm$ 0.9\textsuperscript{a} & --- & --- \\
+Mean DBH & 13.9 $\pm$ 0.5\textsuperscript{a} & 14.1 $\pm$ 0.5\textsuperscript{a} & 14.7 $\pm$ 0.5\textsuperscript{a} & --- & --- \\
+SOC & 4.72 $\pm$ 0.32\textsuperscript{abc} & 4.74 $\pm$ 0.32\textsuperscript{abc} & 5.86 $\pm$ 0.32\textsuperscript{bcd} & 5.39 $\pm$ 0.32\textsuperscript{bcd} & 4.36 $\pm$ 0.32\textsuperscript{ab} \\
+Total N & 0.2 $\pm$ 0.0\textsuperscript{a} & 0.18 $\pm$ 0.02\textsuperscript{a} & 0.24 $\pm$ 0.02\textsuperscript{a} & 0.19 $\pm$ 0.02\textsuperscript{a} & 0.17 $\pm$ 0.02\textsuperscript{a} \\
+pH & 5.45 $\pm$ 0.07\textsuperscript{ab} & 5.37 $\pm$ 0.07\textsuperscript{ab} & 5.46 $\pm$ 0.07\textsuperscript{ab} & 5.55 $\pm$ 0.07\textsuperscript{b} & 5.46 $\pm$ 0.07\textsuperscript{ab} \\
+$\beta$-glucosidase & 10533 $\pm$ 945\textsuperscript{b} & 11326 $\pm$ 945\textsuperscript{b} & 11745 $\pm$ 945\textsuperscript{b} & 10363 $\pm$ 945\textsuperscript{b} & 7088 $\pm$ 945\textsuperscript{ab} \\
+Acid phosphatase & 32785 $\pm$ 2384\textsuperscript{cd} & 36824 $\pm$ 2384\textsuperscript{cd} & 39654 $\pm$ 2384\textsuperscript{d} & 30794 $\pm$ 2384\textsuperscript{cd} & 25002 $\pm$ 2384\textsuperscript{bc} \\
+$\beta$-xylosidase & 2085 $\pm$ 224\textsuperscript{b} & 2340 $\pm$ 224\textsuperscript{bc} & 3228 $\pm$ 224\textsuperscript{c} & 2138 $\pm$ 224\textsuperscript{bc} & 2027 $\pm$ 224\textsuperscript{b} \\
+Chitinase & 3608 $\pm$ 263\textsuperscript{d} & 3137 $\pm$ 263\textsuperscript{cd} & 3617 $\pm$ 263\textsuperscript{d} & 2751 $\pm$ 263\textsuperscript{cd} & 2179 $\pm$ 263\textsuperscript{bc} \\
+Cellobiohydrolase & 2668 $\pm$ 326\textsuperscript{bc} & 3046 $\pm$ 326\textsuperscript{c} & 2950 $\pm$ 326\textsuperscript{c} & 2768 $\pm$ 326\textsuperscript{bc} & 1961 $\pm$ 326\textsuperscript{abc} \\
+$\beta$-galactosidase & 2026 $\pm$ 263\textsuperscript{cde} & 2263 $\pm$ 263\textsuperscript{de} & 2347 $\pm$ 263\textsuperscript{e} & 2107 $\pm$ 263\textsuperscript{cde} & 2264 $\pm$ 263\textsuperscript{de} \\
+$\alpha$-glucosidase & 1423 $\pm$ 131\textsuperscript{c} & 1522 $\pm$ 131\textsuperscript{c} & 1688 $\pm$ 131\textsuperscript{c} & 1436 $\pm$ 131\textsuperscript{c} & 1212 $\pm$ 131\textsuperscript{bc} \\
+Lipase & 101307 $\pm$ 6598\textsuperscript{d} & 102043 $\pm$ 6598\textsuperscript{d} & 101155 $\pm$ 6598\textsuperscript{d} & 87652 $\pm$ 6598\textsuperscript{cd} & 74214 $\pm$ 6598\textsuperscript{bcd} \\
+Fungal biomass & 2.05 $\pm$ 0.15\textsuperscript{fg} & 2.2 $\pm$ 0.1\textsuperscript{g} & 1.88 $\pm$ 0.15\textsuperscript{fg} & 1.76 $\pm$ 0.15\textsuperscript{efg} & 1.12 $\pm$ 0.15\textsuperscript{de} \\
+Bacterial biomass & 13.6 $\pm$ 0.8\textsuperscript{cd} & 12.2 $\pm$ 0.8\textsuperscript{bcd} & 13.6 $\pm$ 0.8\textsuperscript{cd} & 14.2 $\pm$ 0.8\textsuperscript{d} & 10.6 $\pm$ 0.8\textsuperscript{abcd} \\
+Actinobacteria biomass & 1.56 $\pm$ 0.09\textsuperscript{cd} & 1.47 $\pm$ 0.09\textsuperscript{cd} & 1.66 $\pm$ 0.09\textsuperscript{d} & 1.59 $\pm$ 0.09\textsuperscript{cd} & 1.26 $\pm$ 0.09\textsuperscript{abcd} \\
+Total biomass & 22.8 $\pm$ 1.3\textsuperscript{bc} & 21.6 $\pm$ 1.3\textsuperscript{bc} & 23.1 $\pm$ 1.3\textsuperscript{bc} & 23.8 $\pm$ 1.3\textsuperscript{c} & 17.5 $\pm$ 1.3\textsuperscript{abc} \\
+Fungi:bacteria ratio & 0.15 $\pm$ 0.01\textsuperscript{de} & 0.18 $\pm$ 0.01\textsuperscript{e} & 0.14 $\pm$ 0.01\textsuperscript{de} & 0.12 $\pm$ 0.01\textsuperscript{cd} & 0.11 $\pm$ 0.01\textsuperscript{bcd} \\
+Bacterial richness & 1199 $\pm$ 24\textsuperscript{def} & 1138 $\pm$ 24\textsuperscript{bcd} & 1209 $\pm$ 24\textsuperscript{defg} & 1275 $\pm$ 24\textsuperscript{efgh} & 1168 $\pm$ 24\textsuperscript{cde} \\
+Fungal richness & 378.4 $\pm$ 14.7\textsuperscript{abcde} & 348.4 $\pm$ 14.7\textsuperscript{abc} & 364.4 $\pm$ 14.7\textsuperscript{abcd} & 418.6 $\pm$ 14.7\textsuperscript{cdef} & 404.5 $\pm$ 14.7\textsuperscript{bcdef} \\
+Soil temperature & 8.33 $\pm$ 0.78\textsuperscript{a} & 8.05 $\pm$ 0.78\textsuperscript{a} & 8.57 $\pm$ 0.78\textsuperscript{a} & 7.72 $\pm$ 0.78\textsuperscript{a} & 9.32 $\pm$ 0.78\textsuperscript{a} \\
+Soil moisture & 0.38 $\pm$ 0.01\textsuperscript{g} & 0.38 $\pm$ 0.01\textsuperscript{fg} & 0.36 $\pm$ 0.01\textsuperscript{efg} & 0.35 $\pm$ 0.01\textsuperscript{defg} & 0.35 $\pm$ 0.01\textsuperscript{cdefg} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 3: Forest $\times$ treatment means, Romania. Continued; see the caption of the France panel.}
+\label{tab:supp-st-romania}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variable & Control & CD50+ & CD50$-$ & CD100+ & CD100$-$ \\
+\midrule
+Soil respiration & 0.59 $\pm$ 0.06\textsuperscript{abcd} & 0.64 $\pm$ 0.06\textsuperscript{abcd} & 0.68 $\pm$ 0.06\textsuperscript{bcd} & 0.87 $\pm$ 0.06\textsuperscript{d} & 0.72 $\pm$ 0.06\textsuperscript{cd} \\
+Tree density & 192.9 $\pm$ 41.3\textsuperscript{a} & 93 $\pm$ 41\textsuperscript{a} & 93 $\pm$ 41\textsuperscript{a} & --- & --- \\
+Basal area & 32.5 $\pm$ 0.9\textsuperscript{c} & 20.3 $\pm$ 0.9\textsuperscript{a} & 20.3 $\pm$ 0.9\textsuperscript{a} & --- & --- \\
+Mean DBH & 45.8 $\pm$ 0.5\textsuperscript{d} & 52.3 $\pm$ 0.5\textsuperscript{e} & 52.3 $\pm$ 0.5\textsuperscript{e} & --- & --- \\
+SOC & 3.28 $\pm$ 0.32\textsuperscript{a} & 3.39 $\pm$ 0.32\textsuperscript{a} & 3.35 $\pm$ 0.32\textsuperscript{a} & 3.2 $\pm$ 0.3\textsuperscript{a} & 3.18 $\pm$ 0.32\textsuperscript{a} \\
+Total N & 0.22 $\pm$ 0.02\textsuperscript{a} & 0.23 $\pm$ 0.02\textsuperscript{a} & 0.23 $\pm$ 0.02\textsuperscript{a} & 0.22 $\pm$ 0.02\textsuperscript{a} & 0.2 $\pm$ 0.0\textsuperscript{a} \\
+pH & 5.13 $\pm$ 0.07\textsuperscript{a} & 5.24 $\pm$ 0.07\textsuperscript{ab} & 5.11 $\pm$ 0.07\textsuperscript{a} & 5.21 $\pm$ 0.07\textsuperscript{ab} & 5.19 $\pm$ 0.07\textsuperscript{a} \\
+$\beta$-glucosidase & 4417 $\pm$ 945\textsuperscript{a} & 3349 $\pm$ 945\textsuperscript{a} & 3930 $\pm$ 945\textsuperscript{a} & 3267 $\pm$ 945\textsuperscript{a} & 3134 $\pm$ 945\textsuperscript{a} \\
+Acid phosphatase & 17453 $\pm$ 2384\textsuperscript{ab} & 15638 $\pm$ 2384\textsuperscript{ab} & 15630 $\pm$ 2384\textsuperscript{ab} & 15586 $\pm$ 2384\textsuperscript{ab} & 15377 $\pm$ 2384\textsuperscript{ab} \\
+$\beta$-xylosidase & 2891 $\pm$ 224\textsuperscript{bc} & 2469 $\pm$ 224\textsuperscript{bc} & 2671 $\pm$ 224\textsuperscript{bc} & 2501 $\pm$ 224\textsuperscript{bc} & 2176 $\pm$ 224\textsuperscript{bc} \\
+Chitinase & 908.3 $\pm$ 263.4\textsuperscript{ab} & 700 $\pm$ 263\textsuperscript{a} & 762.5 $\pm$ 263.4\textsuperscript{a} & 711.7 $\pm$ 263.4\textsuperscript{a} & 761.7 $\pm$ 263.4\textsuperscript{a} \\
+Cellobiohydrolase & 1017 $\pm$ 326\textsuperscript{a} & 748.5 $\pm$ 325.8\textsuperscript{a} & 852.7 $\pm$ 325.8\textsuperscript{a} & 737.1 $\pm$ 325.8\textsuperscript{a} & 588.3 $\pm$ 325.8\textsuperscript{a} \\
+$\beta$-galactosidase & 1599 $\pm$ 263\textsuperscript{bcde} & 1127 $\pm$ 263\textsuperscript{abcde} & 1321 $\pm$ 263\textsuperscript{abcde} & 1061 $\pm$ 263\textsuperscript{abcde} & 974 $\pm$ 263\textsuperscript{abcd} \\
+$\alpha$-glucosidase & 758.4 $\pm$ 131.4\textsuperscript{ab} & 470.5 $\pm$ 131.4\textsuperscript{a} & 598.3 $\pm$ 131.4\textsuperscript{ab} & 532.4 $\pm$ 131.4\textsuperscript{a} & 462.1 $\pm$ 131.4\textsuperscript{a} \\
+Lipase & 59796 $\pm$ 6598\textsuperscript{abc} & 56307 $\pm$ 6598\textsuperscript{abc} & 55122 $\pm$ 6598\textsuperscript{abc} & 51444 $\pm$ 6598\textsuperscript{ab} & 50921 $\pm$ 6598\textsuperscript{ab} \\
+Fungal biomass & 0.25 $\pm$ 0.15\textsuperscript{a} & 0.33 $\pm$ 0.15\textsuperscript{abc} & 0.29 $\pm$ 0.15\textsuperscript{ab} & 0.27 $\pm$ 0.15\textsuperscript{ab} & 0.25 $\pm$ 0.15\textsuperscript{a} \\
+Bacterial biomass & 8.8 $\pm$ 0.8\textsuperscript{ab} & 9.59 $\pm$ 0.82\textsuperscript{abc} & 8.36 $\pm$ 0.82\textsuperscript{ab} & 9.03 $\pm$ 0.82\textsuperscript{ab} & 8.14 $\pm$ 0.82\textsuperscript{ab} \\
+Actinobacteria biomass & 1.43 $\pm$ 0.09\textsuperscript{bcd} & 1.49 $\pm$ 0.09\textsuperscript{cd} & 1.33 $\pm$ 0.09\textsuperscript{abcd} & 1.32 $\pm$ 0.09\textsuperscript{abcd} & 1.22 $\pm$ 0.09\textsuperscript{abcd} \\
+Total biomass & 13.3 $\pm$ 1.3\textsuperscript{a} & 14.6 $\pm$ 1.3\textsuperscript{a} & 12.9 $\pm$ 1.3\textsuperscript{a} & 13.7 $\pm$ 1.3\textsuperscript{a} & 12.4 $\pm$ 1.3\textsuperscript{a} \\
+Fungi:bacteria ratio & 0.02 $\pm$ 0.01\textsuperscript{a} & 0.03 $\pm$ 0.01\textsuperscript{a} & 0.03 $\pm$ 0.01\textsuperscript{a} & 0.03 $\pm$ 0.01\textsuperscript{a} & 0.03 $\pm$ 0.01\textsuperscript{a} \\
+Bacterial richness & 980.3 $\pm$ 24.4\textsuperscript{a} & 1076 $\pm$ 24\textsuperscript{abc} & 1038 $\pm$ 24\textsuperscript{ab} & 1075 $\pm$ 24\textsuperscript{abc} & 1037 $\pm$ 24\textsuperscript{ab} \\
+Fungal richness & 307.1 $\pm$ 14.7\textsuperscript{a} & 344.7 $\pm$ 14.7\textsuperscript{ab} & 313.2 $\pm$ 14.7\textsuperscript{a} & 341.7 $\pm$ 14.7\textsuperscript{ab} & 309 $\pm$ 15\textsuperscript{a} \\
+Soil temperature & 15.4 $\pm$ 0.8\textsuperscript{bc} & 16.8 $\pm$ 0.8\textsuperscript{bc} & 17.6 $\pm$ 0.8\textsuperscript{bc} & 16.3 $\pm$ 0.8\textsuperscript{bc} & 16.7 $\pm$ 0.8\textsuperscript{bc} \\
+Soil moisture & 0.28 $\pm$ 0.01\textsuperscript{abc} & 0.26 $\pm$ 0.01\textsuperscript{ab} & 0.25 $\pm$ 0.01\textsuperscript{ab} & 0.3 $\pm$ 0.0\textsuperscript{abcde} & 0.28 $\pm$ 0.01\textsuperscript{abc} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 3: Forest $\times$ treatment means, Spain. Continued; see the caption of the France panel.}
+\label{tab:supp-st-spain}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variable & Control & CD50+ & CD50$-$ & CD100+ & CD100$-$ \\
+\midrule
+Soil respiration & 0.64 $\pm$ 0.06\textsuperscript{abcd} & 0.69 $\pm$ 0.06\textsuperscript{cd} & 0.45 $\pm$ 0.06\textsuperscript{abc} & 0.56 $\pm$ 0.06\textsuperscript{abc} & 0.49 $\pm$ 0.06\textsuperscript{abc} \\
+Tree density & 803.4 $\pm$ 41.3\textsuperscript{c} & 533.1 $\pm$ 41.3\textsuperscript{b} & 533.1 $\pm$ 41.3\textsuperscript{b} & --- & --- \\
+Basal area & 24.3 $\pm$ 0.9\textsuperscript{b} & 21.1 $\pm$ 0.9\textsuperscript{ab} & 21.1 $\pm$ 0.9\textsuperscript{ab} & --- & --- \\
+Mean DBH & 17.4 $\pm$ 0.5\textsuperscript{b} & 20.6 $\pm$ 0.5\textsuperscript{c} & 20.6 $\pm$ 0.5\textsuperscript{c} & --- & --- \\
+SOC & 6.75 $\pm$ 0.32\textsuperscript{d} & 6.86 $\pm$ 0.32\textsuperscript{d} & 5.05 $\pm$ 0.32\textsuperscript{bc} & 6.65 $\pm$ 0.32\textsuperscript{d} & 6.21 $\pm$ 0.32\textsuperscript{cd} \\
+Total N & 0.43 $\pm$ 0.02\textsuperscript{cd} & 0.45 $\pm$ 0.02\textsuperscript{d} & 0.34 $\pm$ 0.02\textsuperscript{b} & 0.41 $\pm$ 0.02\textsuperscript{bcd} & 0.36 $\pm$ 0.02\textsuperscript{bc} \\
+pH & 6.28 $\pm$ 0.07\textsuperscript{c} & 6.46 $\pm$ 0.07\textsuperscript{c} & 6.27 $\pm$ 0.07\textsuperscript{c} & 6.57 $\pm$ 0.07\textsuperscript{cd} & 6.84 $\pm$ 0.07\textsuperscript{d} \\
+$\beta$-glucosidase & 4387 $\pm$ 945\textsuperscript{a} & 5475 $\pm$ 945\textsuperscript{a} & 3068 $\pm$ 945\textsuperscript{a} & 4505 $\pm$ 945\textsuperscript{a} & 2819 $\pm$ 945\textsuperscript{a} \\
+Acid phosphatase & 15413 $\pm$ 2384\textsuperscript{ab} & 15407 $\pm$ 2384\textsuperscript{ab} & 10763 $\pm$ 2384\textsuperscript{a} & 12354 $\pm$ 2384\textsuperscript{a} & 7846 $\pm$ 2384\textsuperscript{a} \\
+$\beta$-xylosidase & 718.8 $\pm$ 224.4\textsuperscript{a} & 621.1 $\pm$ 224.4\textsuperscript{a} & 490.2 $\pm$ 224.4\textsuperscript{a} & 532.8 $\pm$ 224.4\textsuperscript{a} & 363.2 $\pm$ 224.4\textsuperscript{a} \\
+Chitinase & 967.2 $\pm$ 263.4\textsuperscript{ab} & 1363 $\pm$ 263\textsuperscript{ab} & 914 $\pm$ 263\textsuperscript{ab} & 767.6 $\pm$ 263.4\textsuperscript{a} & 595.2 $\pm$ 263.4\textsuperscript{a} \\
+Cellobiohydrolase & 830.6 $\pm$ 325.8\textsuperscript{a} & 1237 $\pm$ 326\textsuperscript{ab} & 527.2 $\pm$ 325.8\textsuperscript{a} & 717 $\pm$ 326\textsuperscript{a} & 363.7 $\pm$ 325.8\textsuperscript{a} \\
+$\beta$-galactosidase & 702.4 $\pm$ 262.9\textsuperscript{ab} & 816.7 $\pm$ 262.9\textsuperscript{abc} & 349 $\pm$ 263\textsuperscript{ab} & 555.4 $\pm$ 262.9\textsuperscript{ab} & 254 $\pm$ 263\textsuperscript{a} \\
+$\alpha$-glucosidase & 413.5 $\pm$ 131.4\textsuperscript{a} & 315.9 $\pm$ 131.4\textsuperscript{a} & 207.5 $\pm$ 131.4\textsuperscript{a} & 250.7 $\pm$ 131.4\textsuperscript{a} & 151.9 $\pm$ 131.4\textsuperscript{a} \\
+Lipase & 57178 $\pm$ 6598\textsuperscript{abc} & 54486 $\pm$ 6598\textsuperscript{ab} & 43908 $\pm$ 6598\textsuperscript{ab} & 51849 $\pm$ 6598\textsuperscript{ab} & 40102 $\pm$ 6598\textsuperscript{a} \\
+Fungal biomass & 1.07 $\pm$ 0.15\textsuperscript{cde} & 1.32 $\pm$ 0.15\textsuperscript{def} & 0.57 $\pm$ 0.15\textsuperscript{abcd} & 1.01 $\pm$ 0.15\textsuperscript{bcd} & 0.64 $\pm$ 0.15\textsuperscript{abcd} \\
+Bacterial biomass & 10.9 $\pm$ 0.8\textsuperscript{abcd} & 11 $\pm$ 1\textsuperscript{abcd} & 7.3 $\pm$ 0.8\textsuperscript{a} & 10.7 $\pm$ 0.8\textsuperscript{abcd} & 8.35 $\pm$ 0.82\textsuperscript{ab} \\
+Actinobacteria biomass & 1.2 $\pm$ 0.1\textsuperscript{abc} & 1.28 $\pm$ 0.09\textsuperscript{abcd} & 0.93 $\pm$ 0.09\textsuperscript{a} & 1.17 $\pm$ 0.09\textsuperscript{abc} & 0.98 $\pm$ 0.09\textsuperscript{ab} \\
+Total biomass & 16.9 $\pm$ 1.3\textsuperscript{ab} & 17.5 $\pm$ 1.3\textsuperscript{abc} & 11.2 $\pm$ 1.3\textsuperscript{a} & 16.8 $\pm$ 1.3\textsuperscript{ab} & 12.7 $\pm$ 1.3\textsuperscript{a} \\
+Fungi:bacteria ratio & 0.1 $\pm$ 0.0\textsuperscript{bc} & 0.12 $\pm$ 0.01\textsuperscript{bcd} & 0.08 $\pm$ 0.01\textsuperscript{b} & 0.09 $\pm$ 0.01\textsuperscript{bc} & 0.07 $\pm$ 0.01\textsuperscript{b} \\
+Bacterial richness & 1357 $\pm$ 24\textsuperscript{h} & 1319 $\pm$ 24\textsuperscript{fgh} & 1233 $\pm$ 24\textsuperscript{defg} & 1321 $\pm$ 24\textsuperscript{gh} & 1267 $\pm$ 24\textsuperscript{efgh} \\
+Fungal richness & 407.6 $\pm$ 14.7\textsuperscript{bcdef} & 421.6 $\pm$ 14.7\textsuperscript{def} & 408 $\pm$ 15\textsuperscript{bcdef} & 452.7 $\pm$ 14.7\textsuperscript{f} & 442 $\pm$ 15\textsuperscript{ef} \\
+Soil temperature & 14 $\pm$ 1\textsuperscript{b} & 15.2 $\pm$ 0.8\textsuperscript{bc} & 16.3 $\pm$ 0.8\textsuperscript{bc} & 17 $\pm$ 1\textsuperscript{bc} & 18.6 $\pm$ 0.8\textsuperscript{c} \\
+Soil moisture & 0.25 $\pm$ 0.01\textsuperscript{ab} & 0.24 $\pm$ 0.01\textsuperscript{a} & 0.26 $\pm$ 0.01\textsuperscript{ab} & 0.29 $\pm$ 0.01\textsuperscript{abcd} & 0.31 $\pm$ 0.01\textsuperscript{bcdef} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}
+\centering
+\noindent\includegraphics[width=\linewidth,keepaspectratio]{workflow_schematic.pdf}
+\caption*{Supplement 4: Data flow of the analysis, steps 1 to 4 from top to bottom. The field monitoring data and the design enter steps 1 to 3 and a model-free check of the seasonal swing (one annual harmonic per plot); the plot properties enter steps 1, 2 and 4. Step 3, the Bayesian process-based model (Section \ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}), gives the treatment effects on E\textsubscript{0} and on the respiration rate at 15\,°C for each forest and the plot-level E\textsubscript{0}, which step 4 relates to the plot properties. The seasonal check is compared with the treatment effects of step 3 (dashed arrow) but does not enter the model. Blue: data; orange: the Bayesian model; grey: the other analyses.}
+\end{figure}
+
+\emph{\hfill\break
+}\includegraphics[width=\linewidth,keepaspectratio]{image8.png}
+
+Supplement 5: Forest × treatment effects on total soil respiration across seasons. Values are treatment means of the plot seasonal means; letters from a mixed model fitted per season to the individual measurements, with the 15 forest×treatment combinations as fixed effect and plot and ring as nested random intercepts, followed by pairwise comparisons of estimated marginal means with Šidák-adjusted $P$-values. Different letters indicate significant differences (P \textless{} 0.05).
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption*{Supplement 6: Canopy disturbance and slash management as separate factors. Mixed models on the 96 disturbed plots (plot $\times$ sampling campaign rows): response $\sim$ canopy $\times$ slash + (1$|$forest) + (1$|$plot). CD50+slash: mean of the reference group; CD100 and slash removed: differences from it; disturbed vs control: all 120 plots. Units as in Tables 3--4.}
+\label{tab:supp-factorial}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Variable & CD50+slash & CD100 & \textit{P} & Slash removed & \textit{P} & \textit{P} interaction & Disturbed $-$ control & \textit{P} \\
+\midrule
+Soil respiration & 0.58 & 0.0771 & 0.151 & $-$0.0742 & 0.008 & 0.507 & 0.0363 & 0.393 \\
+SOC & 4.99 & 0.0858 & 0.873 & $-$0.24 & 0.164 & 0.627 & $-$0.0649 & 0.813 \\
+Total N & 0.286 & $-$0.0149 & 0.150 & $-$0.0199 & 0.065 & 0.845 & $-$0.0182 & 0.151 \\
+pH & 5.69 & 0.0879 & 0.009 & $-$0.0769 & 0.838 & 0.258 & 0.102 & 0.122 \\
+$\beta$-glucosidase & 6716 & $-$671 & 0.053 & $-$468 & 0.102 & 0.351 & $-$607 & 0.397 \\
+Acid phosphatase & 22623 & $-$3045 & 0.009 & $-$607 & 0.228 & 0.395 & $-$1811 & 0.329 \\
+$\beta$-xylosidase & 1810 & $-$86.1 & 0.035 &  320 & 0.717 & 0.111 & $-$102 & 0.566 \\
+Chitinase & 1733 & $-$323 & 0.007 &   31 & 0.548 & 0.432 & $-$306 & 0.127 \\
+Cellobiohydrolase & 1677 & $-$270 & 0.097 & $-$234 & 0.134 & 0.649 & $-$130 & 0.582 \\
+$\beta$-galactosidase & 1402 & $-$161 & 0.306 & $-$63.4 & 0.669 & 0.967 & $-$156 & 0.369 \\
+$\alpha$-glucosidase &  770 & $-$29.7 & 0.142 & 61.6 & 0.684 & 0.260 & $-$128 & 0.167 \\
+Lipase & 70946 & $-$7297 & 0.023 & $-$4217 & 0.123 & 0.598 & $-$8660 & 0.065 \\
+Fungal biomass & 1.28 & $-$0.269 & 0.004 & $-$0.367 & $6.1\times10^{-5}$ & 0.896 & $-$0.154 & 0.148 \\
+Bacterial biomass & 10.9 & 0.393 & 0.738 & $-$1.16 & $<$0.001 & 0.257 & $-$0.851 & 0.134 \\
+Actinobacteria biomass & 1.41 & $-$0.0541 & 0.102 & $-$0.104 & 0.016 & 0.435 & $-$0.0917 & 0.195 \\
+Total biomass & 17.9 & 0.23 & 0.404 & $-$2.2 & $<$0.001 & 0.256 & $-$1.19 & 0.185 \\
+Fungi:bacteria ratio & 0.107 & $-$0.0261 & $<$0.001 & $-$0.0238 & 0.003 & 0.238 & $-$0.00349 & 0.603 \\
+Bacterial richness & 1178 & 46.2 & 0.209 & $-$17.8 & 0.016 & 0.159 & 0.969 & 0.964 \\
+Fungal richness &  372 & 32.8 & 0.008 & $-$9.68 & 0.167 & 0.647 & 16.4 & 0.161 \\
+Soil temperature & 13.4 & 0.306 & 0.263 & 0.794 & 0.032 & 0.638 & 1.43 & 0.005 \\
+Soil moisture & 0.29 & 0.0219 & 0.040 & 0.00369 & 0.836 & 0.863 & $-$0.00246 & 0.817 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\small
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 7: Correlation of E$_0$ among plots of the same forest (forest means removed) with microbial and soil variables measured in each sampling campaign separately (120 plots; campaign 1 to 3 = first to third sampling in each forest). * \textit{P} $<$ 0.05, ** $<$ 0.01, *** $<$ 0.001.}
+\label{tab:supp-percampaign}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variable & Campaign 1 & Campaign 2 & Campaign 3 \\
+\midrule
+Fungi:bacteria ratio & $-0.01$ & $-0.21$* & $-0.27$** \\
+Fungal biomass & $-0.02$ & $-0.18$* & $-0.26$** \\
+Total biomass & $-0.06$ & $-0.06$ & $-0.20$* \\
+SOC & $-0.07$ & $-0.19$* & $-0.12$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\small
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 7: Persistence of the differences between plots across the three sampling campaigns. E$_0$ is one value per plot, and the microbial variables were averaged over the three campaigns to match it; the average describes a plot only if plots with high values in one campaign also had high values in the others. The value given is the share of the variance of each variable that lies between plots rather than between the campaigns of the same plot: 1 means the plots kept their ranking in every campaign, 0 that the ranking was reshuffled each time (120 plots).}
+\label{tab:supp-repeatability}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Variable & Between-plot share \\
+\midrule
+Fungi:bacteria ratio & 0.60 \\
+Fungal biomass & 0.43 \\
+Total biomass & 0.26 \\
+SOC & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\small
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 8: Correlation of E$_0$ with the climate of each plot over the observation period (120 plots).}
+\label{tab:supp-climate}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Predictor & $r$ all plots & $r$ same forest & \textit{P} (same forest) \\
+\midrule
+Mean soil temperature & $+0.07$ & $-0.01$ & 0.891 \\
+SD of soil temperature & $-0.12$ & $+0.04$ & 0.673 \\
+Mean soil moisture & $+0.18$ & $+0.23$ & 0.011 \\
+SD of soil moisture & $-0.03$ & $-0.08$ & 0.402 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\footnotesize
+\caption*{Supplement 9 (a): Prediction of the respiration rate and of E$_0$ by predictors together, in one multiple regression (respiration rate with a plot random intercept). The regression was cross-validated in two ways: on plots, leaving out one fifth of the plots at a time (folds of whole plots, stratified by treatment), which predicts plots not used for fitting, in the same forests; and on forests, leaving out one forest at a time (leave-one-forest-out), which fits two forests and predicts the third. R$^2$ over all held-out predictions (negative: worse than the mean).}
+\label{tab:model-comparison}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}p{2.2cm}p{7.2cm}rrr@{}}
+\toprule
+Response & Predictors & Plots & $R^2$, plots left out & $R^2$, forest left out \\
+\midrule
+Respiration rate & The six with the smallest \textit{P} among plots of the same forest (total biomass, bacterial biomass, fungal biomass, annual harmonic (cos), actinobacteria biomass, annual harmonic (sin)) & 120 & 0.06 & $-$8.61 \\
+Respiration rate & All climate, soil, enzyme and microbial predictors & 120 & 0.16 & $-$3.31 \\
+E$_0$ & The six with the smallest \textit{P} among plots of the same forest (fungi:bacteria ratio, fungal biomass, total N, SOC, total biomass, lipase) & 120 & $-$0.13 & $-$5.61 \\
+E$_0$ & All soil, enzyme and microbial predictors & 120 & $-$0.24 & $-$6.39 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 9 (b): Cross-validation on forests (leave-one-forest-out) of plot-level E$_0$ and of the respiration rate, for each predictor alone, for all predictors together and, as a reference, for the treatment labels alone. Each model is fitted on two forests and predicts the third; quadratic: the predictor and its square; R$^2$ is computed over all held-out predictions (negative: worse than the mean). Stand-structure predictors on the 72 plots with trees (Section~\ref{steps-2-and-4-linear-modeling-of-respiration-and-its-temperature-sensitivity}). Last column: the same for the respiration rate (linear, plot random intercept); climate predictors are used for the respiration rate only.}
+\label{tab:supp-loso}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Predictor & Plots & E$_0$ R$^2$, linear & E$_0$ R$^2$, quadratic & Respiration R$^2$, linear \\
+\midrule
+Soil pH & 120 & 0.03 & $-$1.98 & $-$0.42 \\
+Fungal richness & 120 & 0.00 & $-$0.10 & $-$0.18 \\
+Bacterial Shannon & 120 & $-$0.01 & $-$0.15 & -- \\
+Bacterial richness & 120 & $-$0.03 & $-$0.02 & $-$0.38 \\
+Bacterial evenness & 120 & $-$0.04 & $-$0.15 & -- \\
+Fungal Shannon & 120 & $-$0.04 & $-$0.05 & -- \\
+Fungal evenness & 120 & $-$0.07 & $-$0.05 & -- \\
+SOC & 120 & $-$0.10 & $-$0.17 & $-$0.35 \\
+Bacterial biomass & 120 & $-$0.13 & $-$0.10 & $-$0.34 \\
+$\beta$-xylosidase & 120 & $-$0.14 & $-$0.07 & $-$0.23 \\
+Chitinase & 120 & $-$0.16 & $-$0.28 & $-$0.48 \\
+Total biomass & 120 & $-$0.20 & $-$0.14 & $-$0.46 \\
+Fungal biomass & 120 & $-$0.24 & $-$0.65 & $-$0.57 \\
+Actinobacteria biomass & 120 & $-$0.25 & $-$0.34 & $-$0.31 \\
+$\beta$-glucosidase & 120 & $-$0.29 & $-$0.19 & $-$0.37 \\
+Basal area & 72 & $-$0.41 & $-$0.94 & $-$0.17 \\
+Fungi:bacteria ratio & 120 & $-$0.43 & $-$1.48 & $-$0.32 \\
+Lipase & 120 & $-$0.57 & $-$0.21 & $-$0.34 \\
+Total N & 120 & $-$0.58 & $-$0.82 & $-$0.40 \\
+Cellobiohydrolase & 120 & $-$0.69 & $-$1.19 & $-$0.39 \\
+Acid phosphatase & 120 & $-$0.76 & $-$4.65 & $-$0.40 \\
+$\alpha$-glucosidase & 120 & $-$0.93 & $-$0.16 & $-$0.34 \\
+$\beta$-galactosidase & 120 & $-$1.03 & $-$0.37 & $-$0.49 \\
+Tree density & 72 & $-$1.79 & $-$53.34 & $-$0.02 \\
+Mean DBH & 72 & $-$4.49 & $-$60.91 & $-$2.52 \\
+All soil, enzyme and microbial predictors together & 120 & $-$6.39 & -- & -- \\
+Treatment labels only & 120 & $-$0.19 & -- & -- \\
+Annual harmonic (cos) & 120 & -- & -- & $-$0.13 \\
+Soil moisture & 120 & -- & -- & $-$0.17 \\
+Soil temperature & 120 & -- & -- & $-$0.17 \\
+Annual harmonic (sin) & 120 & -- & -- & $-$0.60 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\small
+\caption*{Supplement 10: Q\textsubscript{10} values by treatment calculated from the temperature sensitivity (E\textsubscript{0}) using the Lloyd-Taylor function. The conversion follows Q\textsubscript{10} = exp(-E\textsubscript{0} × (1/(T\textsubscript{2} - T\textsubscript{0}) - 1/(T\textsubscript{1} - T\textsubscript{0}))), where T\textsubscript{1} = 288.15 K (15\,°C), T\textsubscript{2} = 298.15 K (25\,°C), and T\textsubscript{0} = 227.13 K is the Lloyd-Taylor reference temperature below which biological processes theoretically cease. The Q\textsubscript{10} values have been calculated for a constant range across treatments for comparison purposes. The simplified coefficient 0.00231 represents the difference in inverse temperature terms (1/(298.15-227.13) - 1/(288.15-227.13)). Q\textsubscript{10} values represent the proportional increase in soil respiration for a 10\,°C temperature increase from 15\,°C to 25\,°C, with values around 2.0 indicating a doubling of respiration rates. Values are the mean, minimum and maximum across the plots of each forest $\times$ treatment combination, computed from the plot-level posterior median E\textsubscript{0} of the model with the treatment effects estimated per forest. Because the absolute level of E\textsubscript{0} is informed by its prior (Section \ref{step-3-bayesian-process-based-model-to-estimate-the-temperature-sensitivity}), so are these Q\textsubscript{10} values. E\textsubscript{0} values should be preferred for comparisons among forests as Q\textsubscript{10} is inherently temperature-dependent; these Q\textsubscript{10} values are provided for interpretability only.}
+\label{tab:supp-q10}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.68\textheight}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Treatment & Mean Q$_{10}$ & Min Q$_{10}$ & Max Q$_{10}$ \\
+\midrule
+France control & 1.57 & 1.47 & 1.70 \\
+France CD50+slash & 1.50 & 1.40 & 1.59 \\
+France CD50$-$slash & 1.57 & 1.51 & 1.66 \\
+France CD100+slash & 1.52 & 1.44 & 1.61 \\
+France CD100$-$slash & 1.61 & 1.51 & 1.69 \\
+Romania control & 1.50 & 1.44 & 1.60 \\
+Romania CD50+slash & 1.46 & 1.40 & 1.50 \\
+Romania CD50$-$slash & 1.48 & 1.38 & 1.73 \\
+Romania CD100+slash & 1.66 & 1.57 & 1.76 \\
+Romania CD100$-$slash & 1.60 & 1.53 & 1.67 \\
+Spain control & 1.52 & 1.49 & 1.56 \\
+Spain CD50+slash & 1.56 & 1.52 & 1.63 \\
+Spain CD50$-$slash & 1.64 & 1.55 & 1.69 \\
+Spain CD100+slash & 1.51 & 1.47 & 1.54 \\
+Spain CD100$-$slash & 1.70 & 1.50 & 1.85 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\clearpage
+\textbf{Supplement 11: Robustness of E\textsubscript{0} to the model structure.} Each row of the table changes one element of the main model, in which the respiration rate is estimated per plot, each forest and measurement date has its own effect and the treatment effects on E\textsubscript{0} are estimated for each forest. M0 has one scaling factor per forest and one annual harmonic per forest. Test C shares the treatment effects among the three forests. Test A gives each plot its own annual harmonic (M13), also with a tight prior on the forest-mean E\textsubscript{0} (M19); one annual harmonic reproduces 94\% (74--98\%) of the variation of the temperature term of a plot, so a harmonic fitted alongside temperature can take over the temperature response. Test B centres the prior on the forest-mean E\textsubscript{0} on 200 K (M17) or 450 K (M18) instead of 308.56 K. The last row fits the main model to the twelve months common to all forests (October 2023 to September 2024); its effects for each forest are given in Section \ref{temperature-sensitivity-of-respiration}. Tests A and B were run with the treatment effects shared among forests.
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption*{Supplement 11: Robustness of plot-level temperature sensitivity (E$_0$) to the model structure. Each row changes one element of the main model (treatment effects on E$_0$ estimated per forest). Test C shares the treatment effects among the three forests; tests A and B were run with shared effects; the matched window is an additional fit with the structure of the main model, restricted to the twelve months common to all forests. Test A gives each plot its own annual harmonic; test B moves the prior on the forest-mean E$_0$. $\Delta$elpd: difference in expected log predictive density from the main model (PSIS-LOO; n.c.: not comparable, different data). E$_0$ forests: range of the three forest means of plot E$_0$. Slash and CD100: effect of slash removal and of CD100 against CD50 on E$_0$ in K, estimated in the model (main model: mean of the three forest effects), with the percentage of the posterior in which the effect is positive (M0: ANOVA on plot medians, with \textit{P}). F:B: correlation of E$_0$ with the fungi:bacteria ratio over all 120 plots together and among plots of the same forest.}
+\label{tab:supp-robustness}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lp{4.2cm}lrrrrrr@{}}
+\toprule
+Model & Change & Test & $\Delta$elpd & E$_0$ forests (K) & Slash (K) & CD100 (K) & F:B all plots & F:B same forest \\
+\midrule
+M0 & forest scaling factor, one harmonic & -- & $-1403$ & 183--214 & $+13.8$ (\textit{P} $1.9\times10^{-8}$) & $-2.4$ (\textit{P} 0.280) & $+0.46$ & $-0.22$ (0.016) \\
+main & main model (treatment effects per forest) & -- & $+0$ & 186--199 & $+15.8$ (96\%) & $+16.3$ (98\%) & $-0.05$ & $-0.25$ (0.006) \\
+M16 & treatment effects shared by the three forests & C & $+0$ & 187--198 & $+15.2$ (95\%) & $+21.3$ (99\%) & $-0.09$ & $-0.29$ (0.002) \\
+M13 & annual harmonic per plot & A & $-1252$ & 67--109 & $+4.1$ (67\%) & $-4.0$ (34\%) & $-0.05$ & $-0.07$ (0.430) \\
+M19 & annual harmonic per plot, tight E0 prior & A & $-1250$ & 62--90 & $-16.0$ (6\%) & $-21.6$ (2\%) & $-0.05$ & $-0.08$ (0.390) \\
+M17 & E0 prior centred on 200 K & B & $+4$ & 164--178 & $+15.6$ (97\%) & $+22.5$ (99\%) & $-0.05$ & $-0.30$ ($<$0.001) \\
+M18 & E0 prior centred on 450 K & B & $-5$ & 205--212 & $+15.3$ (94\%) & $+20.8$ (98\%) & $-0.10$ & $-0.28$ (0.002) \\
+W16S & matched window Oct 2023 - Sep 2024 & \#3 & n.c. & 244--280 & $+13.9$ (87\%) & $+20.8$ (94\%) & $+0.15$ & $-0.18$ (0.045) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\clearpage
+\subsection{Supplement 12: The Bayesian process-based model}\label{supplement-6-bayesian-stratified-sampling-of-the-process-based-model}
+
+Each observation $i$ of soil respiration (plot $p$, forest $s$, measurement date $d$) is modelled with a lognormal likelihood,
+\[ y_i \sim \mathrm{LogNormal}(\log \hat{y}_i, \sigma), \]
+\[ \hat{y}_i = R_{\mathrm{ref},p}\, \exp\!\left[E_{0,p}\left(\frac{1}{T_\mathrm{ref}-T_0}-\frac{1}{T_i-T_0}\right)\right] \xi_{M,p}(M_i)\, \exp(\gamma_{s,d}), \]
+with $\xi_{M,p}(M) = \exp[-a_p\,(M - M_{\mathrm{opt},p})^2]$, soil temperature $T_i$ in K, $T_\mathrm{ref}$ = 288.15 K (15\,°C), $T_0$ = 227.13 K \citep{lloyd1994} and volumetric soil moisture $M_i$; $\hat{y}_i$ is the respiration expected for observation $i$. The lognormal likelihood accommodates the strictly positive, right-skewed distributions characteristic of ecosystem flux measurements.
+
+\textit{Respiration rate at the reference temperature.} $\log R_{\mathrm{ref},p} \sim N(\mu_{R,s}, \tau_R)$, with $\mu_{R,s} \sim N(\log 0.4, 1)$ and $\tau_R \sim N^{+}(0, 0.5)$: one rate per plot, partially pooled within each forest. With a single scaling factor per forest instead (M0 in Supplement 11), the plot-level E\textsubscript{0} absorbed differences in respiration rate between plots (among plots of the same forest, E\textsubscript{0} correlated at $r$ = $-$0.81 with the mean log flux of the plot), which the plot-level $R_\mathrm{ref}$ avoids (Supplement 11).
+
+\textit{Temperature sensitivity.} $\log E_{0,p} \sim N(\eta_{E,p}, \tau_E)$, with $\eta_{E,p} = \mu_{E,s} + \beta^{\mathrm{dist}}_s x^{\mathrm{dist}}_p + \beta^{\mathrm{CD100}}_s x^{\mathrm{CD100}}_p + \beta^{\mathrm{slash}}_s x^{\mathrm{slash}}_p$, where $x^{\mathrm{dist}}_p$ = 1 for disturbed plots (CD50 and CD100), $x^{\mathrm{CD100}}_p$ = 1 for CD100 plots and $x^{\mathrm{slash}}_p$ = 1 for plots with slash removed (0 otherwise). Priors: $\mu_{E,s} \sim N(\log 308.56, 0.2)$, centred on the value of \citet{lloyd1994}; $\beta^{\mathrm{dist}}_s, \beta^{\mathrm{CD100}}_s, \beta^{\mathrm{slash}}_s \sim N(0, 0.2)$, estimated separately for each forest; $\tau_E \sim N^{+}(0, 0.2)$. The treatment effects are reported in K as generated quantities: for slash removal, $\tfrac{1}{2}\left[b_s(e^{\beta^{\mathrm{slash}}_s}-1) + b_s e^{\beta^{\mathrm{CD100}}_s}(e^{\beta^{\mathrm{slash}}_s}-1)\right]$ with $b_s = \exp(\mu_{E,s}+\beta^{\mathrm{dist}}_s)$, i.e. the effect averaged over the two canopy disturbance levels on the scale of the disturbed plots, and analogously for CD100 against CD50; their mean over the three forests summarises them.
+
+\textit{Moisture response.} $\log a_p \sim N(\log 5, 0.5)$ and $\log M_{\mathrm{opt},p} \sim N(\log 0.3, 0.3)$, estimated per plot. The Gaussian form equals 1 at $M_\mathrm{opt}$ and is bounded between 0 and 1.
+
+\textit{Date effects.} $\gamma_{s,d} \sim N(0, \tau_\gamma)$, with $\tau_\gamma \sim N^{+}(0, 1)$, one for each of the 75 combinations of forest and measurement date, shared by all plots of the forest. They are used instead of an annual harmonic: one annual harmonic reproduces 94\% (74--98\%) of the variation of the temperature term of a plot, so a harmonic fitted alongside temperature competes with it for the same seasonal signal (Supplement 11). With the date effects, the differences in E\textsubscript{0} among plots and treatments are identified from how differently each plot responds to the same course of temperature over the measurement dates, and the baseline $\mu_{E,s}$ from the temperature differences among the plots of a forest on the same day.
+
+\textit{Likelihood scale.} $\sigma \sim \mathrm{Exp}(2)$.
+
+\textit{Fitting.} The model was implemented in Stan \citep{carpenter2017,stan2023} and fitted with CmdStan 2.36.0 through the cmdstanr package: 10 chains, 2500 warm-up and 1500 sampling iterations each, thinned by 10 (1500 retained draws in total), adapt\_delta = 0.9, maximum tree depth 14, fixed seed. The plot and date terms were sampled in non-centred form, e.g.\ $\log E_{0,p} = \eta_{E,p} + \tau_E z_{E,p}$ with $z_{E,p} \sim N(0,1)$, which describes the same model but samples more efficiently. There were no divergent transitions; all parameters had $\hat{R} \leq$ 1.01 and a bulk effective sample size of at least 925. Posterior summaries of all parameters are in Table 2.
+
+\begin{figure}
+\centering
+\noindent\includegraphics[width=\linewidth,keepaspectratio]{Supplement7_residuals.png}
+\caption*{Supplement 13: Residuals of the Bayesian process-based model against temperature (panels A and B), moisture (panels C and D) and day of the year (panels E and F). Points beyond the 95th percentile of absolute residuals are coloured by forest and shaped by treatment; the density panels show all residuals.}
+\end{figure}
+
+\clearpage
+\textbf{Supplement 14: Seasonal amplitudes of respiration and temperature, a check without the model.} Because the date effects $\gamma_{s,d}$ are shared by all plots of a forest, differences in seasonal course between plots or treatments remain in E\textsubscript{0} or in the residuals; this check examines them outside the model. One annual harmonic was fitted to the whole monthly record of each plot, separately to the log respiration and to the Lloyd--Taylor temperature term, $-1/(T-T_0)$; its amplitude and the day of its peak describe the size and timing of the seasonal swing. Unlike in step 2, where the harmonic of the sampling date is a predictor whose coefficients are shared by all plots, here each plot has its own harmonic, and therefore its own amplitude and peak. In the model, log respiration is the sum of E\textsubscript{0} times the temperature term and of the other components ($R_\mathrm{ref}$, moisture response, date effects); if temperature drives the seasonal cycle, the amplitude of log respiration is therefore approximately E\textsubscript{0} times the amplitude of the temperature term. Amplitudes and peak days were compared between canopy disturbance levels and slash treatments on the 96 disturbed plots, for the three forests together (forest as a fixed effect) and for each forest separately.
+
+Where the respiration amplitude is larger but the temperature amplitude is not, respiration responds more steeply to the same seasonal temperature swing, as a higher E\textsubscript{0} implies. In Romania the amplitude of respiration was larger in CD100 than in CD50 plots (\textit{P} $<$ 0.001) while that of temperature did not differ, as expected from the higher E\textsubscript{0} after clear-cutting there. In Spain the respiration amplitude was larger where slash had been removed than where it had been retained, and in CD100 than in CD50 plots, but so was the temperature amplitude, so part of the difference follows temperature itself; in France neither difference was significant. With the three forests together, the respiration amplitude was larger where slash had been removed than where it had been retained ($+0.045$, \textit{P} = 0.048) and in CD100 than in CD50 plots ($+0.083$, \textit{P} $<$ 0.001), whereas the amplitude of the temperature cycle did not differ between these plots (slash \textit{P} = 0.35, canopy \textit{P} = 0.15), and neither did the timing of the respiration peak.
+
+\begin{figure}
+\centering
+\noindent\includegraphics[width=\linewidth,keepaspectratio]{Supplement_seasonal_swing.pdf}
+\caption*{Supplement 14 (a): Seasonal amplitude of the temperature term (left) and of log soil respiration (right) in each plot, by treatment, from one annual harmonic fitted separately to each; points are plots, coloured by forest.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\small
+\setlength{\tabcolsep}{5pt}
+\caption*{Supplement 14 (b): Seasonal swing of temperature and respiration, per plot, without a model: one annual harmonic, $a\sin(2\pi t/365) + b\cos(2\pi t/365)$ with $t$ the day of the year, fitted by least squares separately to the Lloyd--Taylor temperature term $-1/(T-T_0)$ and to log respiration; amplitude $\sqrt{a^2+b^2}$ and day of the peak. Contrasts on the 96 disturbed plots: the three forests together (forest as a fixed effect) and each forest separately (32 plots).}
+\label{tab:supp-swing}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Quantity & Forests & Slash removed $-$ retained & \textit{P} & CD100 $-$ CD50 & \textit{P} \\
+\midrule
+Amplitude, temperature term ($10^{-3}$ K$^{-1}$) & all forests & $+0.0444$ & 0.352 & $+0.0686$ & 0.152 \\
+Amplitude, temperature term ($10^{-3}$ K$^{-1}$) & France & $-0.0739$ & 0.492 & $+0.0235$ & 0.826 \\
+Amplitude, temperature term ($10^{-3}$ K$^{-1}$) & Romania & $+0.00746$ & 0.872 & $-0.0768$ & 0.104 \\
+Amplitude, temperature term ($10^{-3}$ K$^{-1}$) & Spain & $+0.2$ & 0.006 & $+0.259$ & $<$0.001 \\
+Amplitude, log respiration & all forests & $+0.0445$ & 0.048 & $+0.0825$ & $<$0.001 \\
+Amplitude, log respiration & France & $+0.0317$ & 0.453 & $+0.00423$ & 0.920 \\
+Amplitude, log respiration & Romania & $-0.0212$ & 0.426 & $+0.155$ & $2.0\times10^{-6}$ \\
+Amplitude, log respiration & Spain & $+0.123$ & 0.003 & $+0.0882$ & 0.029 \\
+Peak day, temperature & all forests & $-2.93$ & $<$0.001 & $-1.17$ & 0.125 \\
+Peak day, temperature & France & $-3.02$ & 0.029 & $-0.169$ & 0.899 \\
+Peak day, temperature & Romania & $+0.00242$ & 0.997 & $+0.913$ & 0.197 \\
+Peak day, temperature & Spain & $-5.79$ & $<$0.001 & $-4.26$ & 0.006 \\
+Peak day, respiration & all forests & $-1.12$ & 0.563 & $-1$ & 0.605 \\
+Peak day, respiration & France & $-4.61$ & 0.342 & $-2.43$ & 0.615 \\
+Peak day, respiration & Romania & $+1.25$ & 0.412 & $+3.66$ & 0.021 \\
+Peak day, respiration & Spain & $-0.00899$ & 0.998 & $-4.25$ & 0.152 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption*{Supplement 15: Treatment effects by year after treatment. Additional fits with the structure of the main model, one for each year of the Gamiz record (year 1: November 2021--October 2022; year 2: November 2022--October 2023; year 3: November 2023--November 2024), using every forest with data in that year. Effects on E$_0$ in K with 95\% interval and the percentage of the posterior in which the effect is positive; slash effect on the respiration rate at 15\,$^{\circ}$C (R$_\mathrm{ref}$) from the plot medians, with \textit{P}. Years with fewer than four measurement dates are not interpretable. Time since treatment and the conditions sampled in each year cannot be separated in a single forest.}
+\label{tab:supp-byyear}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.8\textheight}
+\begin{tabular}{@{}lllrlll@{}}
+\toprule
+Forest & Period & Window & Dates & Slash removed (K) & CD100 vs CD50 (K) & Slash on R$_\mathrm{ref}$ \\
+\midrule
+Spain & Year 1 & 2021-11-01--2022-10-31 & 11 & $+50$ (7, 90) 99\% & $-20$ ($-$58, 19) 16\% & $-24$\% ($2.8\times10^{-5}$) \\
+Spain & Year 2 & 2022-11-01--2023-10-31 & 8 & $+23$ ($-$19, 67) 85\% & $+24$ ($-$20, 66) 86\% & $-26$\% ($2.2\times10^{-5}$) \\
+Spain & Year 3 & 2023-11-01--2024-11-30 & 10 & $+5$ ($-$40, 50) 59\% & $-6$ ($-$50, 43) 41\% & $-23$\% ($7.3\times10^{-6}$) \\
+Spain & Full record & 2021-11-01--2024-11-30 & 29 & $+32$ (3, 63) 98\% & $-1$ ($-$33, 29) 48\% & $-26$\% ($1.7\times10^{-6}$) \\
+France & Year 2 & 2022-11-01--2023-10-31 & 11 & $+11$ ($-$18, 40) 77\% & $-2$ ($-$29, 26) 46\% & $-22$\% ($<$0.001) \\
+France & Year 3 & 2023-11-01--2024-11-30 & 7 & $+28$ ($-$17, 70) 89\% & $+15$ ($-$27, 58) 75\% & $-13$\% (0.009) \\
+France & Full record & 2021-11-01--2024-11-30 & 18 & $+20$ ($-$10, 47) 91\% & $+7$ ($-$20, 35) 68\% & $-20$\% (0.001) \\
+Romania & Year 1 & 2021-11-01--2022-10-31 & 3 & $-23$ ($-$88, 39) 23\% & $0$ ($-$61, 62) 50\% & $-2$\% (0.620) \\
+Romania & Year 2 & 2022-11-01--2023-10-31 & 12 & $-19$ ($-$43, 5) 7\% & $+41$ (14, 68) 100\% & $-11$\% (0.068) \\
+Romania & Year 3 & 2023-11-01--2024-11-30 & 13 & $+6$ ($-$30, 43) 63\% & $+53$ (15, 90) 99\% & $-6$\% (0.180) \\
+Romania & Full record & 2021-11-01--2024-11-30 & 28 & $-6$ ($-$30, 19) 33\% & $+43$ (19, 69) 100\% & $-7$\% (0.140) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}
+\centering
+\centering\includegraphics[width=0.8\linewidth,keepaspectratio]{Supplement_path_model.pdf}
+\caption*{Supplement 16: Path model of the slash effect on E$_0$ through (a) fungal biomass and (b) the fungi:bacteria ratio, 96 disturbed plots. Black arrows: slash removal (against retention) to the microbial variable, in \% of the mean with slash retained; slash removal to E$_0$, the part of the slash effect not passing through the microbial variable (every unmeasured route), in K with 95\% interval. Blue arrow: the microbial variable to E$_0$, with forest, canopy disturbance and slash accounted for, in K per unit. The part of the slash effect passing through the microbial variable is the product of the black arrow to it and the blue arrow (table below). Grey arrows: canopy disturbance (CD100 against CD50) and forest are accounted for in both the microbial variable and E$_0$. R$^2$: share of the variance among plots explained by the arrows into each box. The model has as many parameters as the data have variances and covariances, so it divides the slash effect between the two parts and does not test the diagram. \textit{P} values from the model on the plot posterior medians of E$_0$; 95\% intervals from refitting it on each of the 1500 posterior draws of the plot E$_0$, with the sampling error of each estimate added.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\def\baselinestretch{1}\selectfont
+\scriptsize
+\caption*{Supplement 16 (continued): Path model of the slash effect on E$_0$ for fungal biomass and the fungi:bacteria ratio (96 disturbed plots). Slash removal on the microbial variable in \% of the mean with slash retained; \textit{P} of the microbial variable on E$_0$, with forest, canopy disturbance and slash accounted for; parts of the slash effect on E$_0$ passing and not passing through the microbial variable, in K with 95\% interval (model refitted on each of the 1500 posterior draws of the plot E$_0$, with the sampling error of each estimate added); total slash effect on E$_0$ on the plot posterior medians.}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Microbial variable & Slash removal on it & \textit{P} & It on E$_0$, \textit{P} & Through it (K) & Not through it (K) & Total (K) \\
+\midrule
+Fungal biomass & $-$31.0\% & $<$0.001 & 0.78 & +0.5 ($-$6.2, 7.4) & 16.9 ($-$2.3, 35.3) & 17.2 \\
+Fungi:bacteria ratio & $-$18.1\% & 0.002 & 0.56 & +0.7 ($-$4.0, 5.9) & 16.6 ($-$2.3, 34.9) & 17.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\end{document}
