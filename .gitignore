@@ -10,3 +10,4 @@
 !figures/
 !figures/*
 figures/.DS_Store
+!main_alt_SEM_onemodel.tex
